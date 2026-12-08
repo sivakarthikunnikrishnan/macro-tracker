@@ -1,7 +1,7 @@
 {
   "name": "Macro & Fitness",
   "short_name": "Macro & Fitness",
-  "description": "Offline daily meal, macro, and water tracker",
+  "description": "Offline daily meal, workout, macro, and hydration tracker",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#000000",
