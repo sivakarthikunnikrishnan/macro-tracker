@@ -1,4 +1,4 @@
-const CACHE_NAME = 'macro-tracker-v2';
+const CACHE_NAME = 'macro-tracker-v4';
 const FILES_TO_CACHE = [
   './',
   './index.html',
