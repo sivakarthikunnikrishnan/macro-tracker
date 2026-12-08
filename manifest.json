@@ -1,6 +1,6 @@
 {
-  "name": "Daily Macro Tracker",
-  "short_name": "MacroTrack",
+  "name": "Macro & Fitness",
+  "short_name": "Macro & Fitness",
   "description": "Offline daily meal, macro, and water tracker",
   "start_url": "./index.html",
   "display": "standalone",
