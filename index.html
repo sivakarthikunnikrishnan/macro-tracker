@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Macro &amp; Fitness</title>
 
   <!-- Progressive Web App Configuration -->
@@ -78,6 +78,7 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     html, body {
@@ -90,18 +91,27 @@
       font-size: 14px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: contain;
+    }
+
+    /* Prevent double-tap selection/zoom on interactive controls across iOS & Android */
+    button, .btn, .chip, .check-pill, label, summary {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     .container {
       width: 100%;
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 16px 14px 56px;
+      padding: 16px 14px 64px;
     }
 
     @media (min-width: 640px) {
       .container {
-        padding: 24px 20px 72px;
+        padding: 24px 20px 76px;
       }
     }
 
@@ -186,9 +196,16 @@
       border-radius: var(--radius-sm);
       padding: 7px 10px;
       font-family: inherit;
-      font-size: 0.84rem;
-      min-height: 36px;
+      font-size: 16px;
+      min-height: 38px;
       color-scheme: dark;
+    }
+
+    @media (min-width: 768px) {
+      .date-input {
+        font-size: 0.84rem;
+        min-height: 36px;
+      }
     }
 
     html[data-theme="light"] .date-input {
@@ -203,7 +220,7 @@
     }
 
     /* =====================================================================
-       BUTTONS & INPUT CONTROLS
+       BUTTONS & INPUT CONTROLS (16PX ON MOBILE TO PREVENT IOS FOCUS ZOOM)
        ===================================================================== */
     .btn {
       display: inline-flex;
@@ -277,10 +294,20 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 8px 10px;
-      min-height: 38px;
+      min-height: 40px;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 16px;
       transition: border-color 0.15s ease;
+    }
+
+    @media (min-width: 768px) {
+      .text-input,
+      .number-input,
+      .select-input,
+      .textarea-input {
+        min-height: 38px;
+        font-size: 0.84rem;
+      }
     }
 
     .text-input:focus,
@@ -332,6 +359,7 @@
       font-size: 0.76rem;
       color: var(--text-muted);
       margin-top: 2px;
+      line-height: 1.45;
     }
 
     .metrics-grid {
@@ -341,7 +369,7 @@
       margin-bottom: 16px;
     }
 
-    @media (min-width: 780px) {
+    @media (min-width: 820px) {
       .metrics-grid {
         grid-template-columns: repeat(5, 1fr);
       }
@@ -362,7 +390,7 @@
       grid-column: span 2;
     }
 
-    @media (min-width: 780px) {
+    @media (min-width: 820px) {
       .metric-card.wide-mobile {
         grid-column: span 1;
       }
@@ -382,8 +410,10 @@
     }
 
     .metric-target {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--text-muted);
+      line-height: 1.38;
+      margin-top: 2px;
     }
 
     .progress-track {
@@ -417,6 +447,33 @@
     .metric-status.warn { color: var(--warn); }
     .metric-status.danger { color: var(--danger); }
     .metric-status.water { color: var(--sky-text); }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      font-weight: 600;
+    }
 
     /* =====================================================================
        HYDRATION & QUICK ADD CHIPS
@@ -457,16 +514,18 @@
     .chip {
       display: inline-flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 7px 12px;
-      min-height: 34px;
+      min-height: 36px;
       font-family: inherit;
       font-size: 0.77rem;
       cursor: pointer;
+      text-align: left;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
@@ -479,6 +538,13 @@
       font-size: 0.71rem;
       color: var(--accent-text);
       font-weight: 600;
+    }
+
+    .allergy-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     /* =====================================================================
@@ -515,9 +581,9 @@
       gap: 8px;
     }
 
-    @media (min-width: 700px) {
+    @media (min-width: 780px) {
       .meal-row-top {
-        grid-template-columns: 155px 1fr auto;
+        grid-template-columns: 190px 1fr auto;
         align-items: center;
       }
     }
@@ -547,9 +613,20 @@
       margin-bottom: 3px;
     }
 
+    .meal-row-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
     .meal-photo-strip {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
       padding-top: 8px;
       border-top: 1px solid var(--border);
@@ -569,11 +646,11 @@
       font-size: 0.75rem;
       color: var(--text-muted);
       flex: 1;
-      min-width: 0;
+      min-width: 140px;
     }
 
     /* =====================================================================
-       WORKOUT, ENERGY BALANCE & RECOVERY READINESS
+       WORKOUT, ENERGY BALANCE, TRAINING BLUEPRINT & RECOVERY
        ===================================================================== */
     .workout-grid {
       display: grid;
@@ -603,9 +680,9 @@
       margin-top: 12px;
     }
 
-    @media (min-width: 640px) {
+    @media (min-width: 720px) {
       .energy-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
       }
     }
 
@@ -623,8 +700,14 @@
     }
 
     .energy-stat-val {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
+    }
+
+    .energy-stat-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .info-note {
@@ -632,6 +715,52 @@
       color: var(--text-muted);
       margin-top: 12px;
       line-height: 1.5;
+    }
+
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .blueprint-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .blueprint-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .blueprint-box h4 {
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .blueprint-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .blueprint-list li {
+      padding-left: 10px;
+      border-left: 2px solid var(--border-strong);
+    }
+
+    .blueprint-list strong {
+      color: var(--text);
     }
 
     .recovery-grid {
@@ -672,12 +801,56 @@
     }
 
     /* =====================================================================
+       ALLERGY CHECKBOX PILLS
+       ===================================================================== */
+    .allergy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    @media (min-width: 480px) {
+      .allergy-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      min-height: 38px;
+    }
+
+    .check-pill input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-pill:has(input:checked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    /* =====================================================================
        MODALS, LIVE PREVIEW & TOAST
        ===================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.84);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -693,7 +866,7 @@
 
     .modal {
       width: 100%;
-      max-width: 500px;
+      max-width: 560px;
       max-height: 92vh;
       overflow-y: auto;
       background: var(--surface);
@@ -732,7 +905,7 @@
       margin-bottom: 10px;
     }
 
-    @media (min-width: 460px) {
+    @media (min-width: 480px) {
       .grid-2 {
         grid-template-columns: 1fr 1fr;
       }
@@ -781,7 +954,7 @@
       gap: 7px;
     }
 
-    @media (min-width: 460px) {
+    @media (min-width: 480px) {
       .profile-stats-grid {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -802,7 +975,7 @@
     }
 
     .profile-stat-pill strong {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
     }
 
@@ -865,7 +1038,6 @@
 
     .optional-details summary {
       cursor: pointer;
-      user-select: none;
       font-weight: 500;
       color: var(--text-secondary);
     }
@@ -929,9 +1101,9 @@
        WELCOME & PROFILE REGISTRATION MODAL (COMPLETELY BLANK BY DEFAULT)
        ===================================================================== -->
   <div id="profileModal" class="modal-backdrop">
-    <div class="modal" style="max-width: 540px;">
+    <div class="modal">
       <h3 id="profileModalTitle">Welcome to Macro and Fitness</h3>
-      <p id="profileModalDesc">Enter your details below to calculate your personalized daily calorie, macronutrient, and hydration limits. All information is saved privately on your own device.</p>
+      <p id="profileModalDesc">Enter your details below to calculate your personalized Without-Workout (Rest Day) and Workout-Adjusted calorie, macronutrient, and hydration limits. Everything is saved privately on your own device.</p>
 
       <div class="grid-2">
         <div class="field-block">
@@ -939,7 +1111,7 @@
           <input type="text" id="pName" class="text-input" placeholder="Enter your name" value="" autocomplete="off" />
         </div>
         <div class="field-block">
-          <label for="pSex">Biological Sex (Required for BMR Formula)</label>
+          <label for="pSex">Biological Sex (For BMR Formula)</label>
           <select id="pSex" class="select-input" onchange="updateProfileLivePreview()">
             <option value="" selected>Select biological sex</option>
             <option value="male">Male</option>
@@ -954,46 +1126,59 @@
           <input type="number" id="pAge" min="14" max="100" class="number-input" placeholder="Enter age in years" value="" oninput="updateProfileLivePreview()" />
         </div>
         <div class="field-block">
-          <label for="pDiet">Quick-Add Food Preference</label>
+          <label for="pDiet">Meal Preference</label>
           <select id="pDiet" class="select-input" onchange="updateProfileLivePreview()">
-            <option value="" selected>Select food preference</option>
+            <option value="" selected>Select meal preference</option>
             <option value="all">Standard (All Foods)</option>
             <option value="indian_kerala">Indian and Kerala Gym Staples</option>
-            <option value="veg">Vegetarian (Dairy and Plant)</option>
-            <option value="vegan">Vegan (Plant-Based)</option>
+            <option value="veg">Vegetarian</option>
+            <option value="vegan">Vegan (Strictly Plant-Based)</option>
           </select>
+        </div>
+      </div>
+
+      <!-- Allergies & Dietary Restrictions -->
+      <div class="field-block" style="margin-bottom: 10px;">
+        <label>Allergies and Dietary Restrictions (Optional — Select All That Apply)</label>
+        <div class="allergy-grid" id="allergyCheckGrid">
+          <label class="check-pill"><input type="checkbox" value="egg_free" name="pAllergy" /> Egg-Free</label>
+          <label class="check-pill"><input type="checkbox" value="lactose_free" name="pAllergy" /> Lactose-Intolerant / Dairy-Free</label>
+          <label class="check-pill"><input type="checkbox" value="nut_free" name="pAllergy" /> Nut-Free</label>
+          <label class="check-pill"><input type="checkbox" value="soy_free" name="pAllergy" /> Soy-Free</label>
+          <label class="check-pill"><input type="checkbox" value="gluten_free" name="pAllergy" /> Gluten-Free</label>
+          <label class="check-pill"><input type="checkbox" value="fish_free" name="pAllergy" /> Fish and Seafood-Free</label>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="field-block">
           <label for="pHeight">Height (Centimeters)</label>
-          <input type="number" id="pHeight" min="100" max="250" step="0.5" class="number-input" placeholder="Enter height in cm" value="" oninput="updateProfileLivePreview()" />
+          <input type="number" id="pHeight" min="100" max="250" step="0.5" class="number-input" placeholder="Enter height in centimeters" value="" oninput="updateProfileLivePreview()" />
           <div id="pHeightHelper" class="helper-subtext"></div>
         </div>
         <div class="field-block">
           <label for="pWeight">Weight (Kilograms)</label>
-          <input type="number" id="pWeight" min="30" max="250" step="0.1" class="number-input" placeholder="Enter weight in kg" value="" oninput="updateProfileLivePreview()" />
+          <input type="number" id="pWeight" min="30" max="250" step="0.1" class="number-input" placeholder="Enter weight in kilograms" value="" oninput="updateProfileLivePreview()" />
           <div id="pWeightHelper" class="helper-subtext"></div>
         </div>
       </div>
 
       <div class="grid-2">
         <div class="field-block">
-          <label for="pActivity">Weekly Activity Level</label>
+          <label for="pActivity">Daily Non-Workout Lifestyle Activity (Excludes Gym)</label>
           <select id="pActivity" class="select-input" onchange="updateProfileLivePreview()">
-            <option value="" selected>Select activity level</option>
-            <option value="1.2">Sedentary (Little or No Exercise)</option>
-            <option value="1.375">Lightly Active (1 to 3 Workouts per Week)</option>
-            <option value="1.55">Moderately Active (3 to 5 Workouts per Week)</option>
-            <option value="1.725">Very Active (6 to 7 Workouts per Week)</option>
-            <option value="1.9">Athlete or Physical Job (Twice Daily Training)</option>
+            <option value="" selected>Select non-workout activity</option>
+            <option value="1.2">Sedentary Desk Job (Under 5,000 Steps Daily)</option>
+            <option value="1.3">Light Daily Movement (5,000 to 7,500 Steps Daily)</option>
+            <option value="1.4">Active On-Your-Feet Job (7,500 to 10,000 Steps Daily)</option>
+            <option value="1.5">Physically Demanding Job (Over 10,000 Steps Daily)</option>
           </select>
         </div>
         <div class="field-block">
           <label for="pGoal">Primary Fitness Goal</label>
           <select id="pGoal" class="select-input" onchange="updateProfileLivePreview()">
             <option value="" selected>Select fitness goal</option>
+            <option value="v_taper">V-Shaped Tapered Six-Pack Physique</option>
             <option value="fat_loss">Fat Loss (Moderate Calorie Deficit)</option>
             <option value="recomp">Body Recomposition (Mild Deficit, High Protein)</option>
             <option value="maintain">Maintain Current Weight</option>
@@ -1005,7 +1190,7 @@
       <!-- Live Calculated Targets Preview -->
       <div id="profilePreviewBox" class="profile-preview-box">
         <div class="profile-preview-head">
-          <strong>Calculated Daily Limits</strong>
+          <strong>Calculated Daily Limits (Zero Double-Counting)</strong>
           <span id="previewStatusBadge" class="badge-pill">Waiting for your details</span>
         </div>
         <div class="profile-stats-grid">
@@ -1014,28 +1199,28 @@
             <strong id="prevBmr">—</strong>
           </div>
           <div class="profile-stat-pill">
-            <span>Maintenance Energy</span>
+            <span>Rest-Day Maintenance</span>
             <strong id="prevTdee">—</strong>
           </div>
           <div class="profile-stat-pill">
-            <span>Daily Calories</span>
+            <span>Without-Workout Target</span>
             <strong id="prevCal">—</strong>
+          </div>
+          <div class="profile-stat-pill">
+            <span>Sample Gym Day (+350 Burnt)</span>
+            <strong id="prevGymCal">—</strong>
           </div>
           <div class="profile-stat-pill">
             <span>Protein Target</span>
             <strong id="prevPro">—</strong>
           </div>
           <div class="profile-stat-pill">
-            <span>Carbohydrates</span>
-            <strong id="prevCarb">—</strong>
-          </div>
-          <div class="profile-stat-pill">
-            <span>Fat and Hydration</span>
-            <strong id="prevFatWater">—</strong>
+            <span>Carbohydrates, Fat, Hydration</span>
+            <strong id="prevMacroWater">—</strong>
           </div>
         </div>
-        <div class="info-note" style="margin-top: 8px;">
-          Calculated using the Mifflin-St Jeor equation for basal metabolic rate, body-weight protein scaling, and baseline hydration estimates. You can manually fine-tune any target afterwards.
+        <div id="prevFormulaNote" class="info-note" style="margin-top: 8px;">
+          Method: Resting BMR via Mifflin-St Jeor (1990) multiplied by your non-workout lifestyle factor gives your Without-Workout Maintenance. On gym days, logged workout calories are added strictly on top of that baseline so exercise is never double-counted. Protein follows International Society of Sports Nutrition (ISSN) guidelines.
         </div>
       </div>
 
@@ -1052,9 +1237,9 @@
        MANUAL DAILY TARGETS MODAL
        ===================================================================== -->
   <div id="targetsModal" class="modal-backdrop">
-    <div class="modal">
-      <h3>Daily Nutrition and Hydration Targets</h3>
-      <p>Adjust your daily minimum and maximum ranges at any time. Changes apply to your live dashboard indicators immediately.</p>
+    <div class="modal" style="max-width: 500px;">
+      <h3>Without-Workout Daily Targets (Baseline)</h3>
+      <p>Adjust your baseline (Rest Day / Without-Workout) minimum and maximum ranges at any time. Logged gym calories burnt are layered on top of this baseline automatically in the Workout-Adjusted view.</p>
 
       <div class="target-table">
         <div class="target-row header">
@@ -1063,22 +1248,22 @@
           <span>Maximum</span>
         </div>
         <div class="target-row">
-          <label for="tCalMin">Calories</label>
+          <label for="tCalMin">Calories (Without Workout)</label>
           <input type="number" id="tCalMin" class="number-input" min="0" />
           <input type="number" id="tCalMax" class="number-input" min="0" />
         </div>
         <div class="target-row">
-          <label for="tProMin">Protein (grams)</label>
+          <label for="tProMin">Protein (Grams)</label>
           <input type="number" id="tProMin" class="number-input" min="0" />
           <input type="number" id="tProMax" class="number-input" min="0" />
         </div>
         <div class="target-row">
-          <label for="tCarbMin">Carbohydrates (grams)</label>
+          <label for="tCarbMin">Carbohydrates (Grams)</label>
           <input type="number" id="tCarbMin" class="number-input" min="0" />
           <input type="number" id="tCarbMax" class="number-input" min="0" />
         </div>
         <div class="target-row">
-          <label for="tFatMin">Fat (grams)</label>
+          <label for="tFatMin">Fat (Grams)</label>
           <input type="number" id="tFatMin" class="number-input" min="0" />
           <input type="number" id="tFatMax" class="number-input" min="0" />
         </div>
@@ -1139,19 +1324,19 @@
         <div class="profile-stats-grid" style="grid-template-columns: repeat(2, 1fr);">
           <div class="profile-stat-pill">
             <span>Calories</span>
-            <strong id="photoCalcCal">0</strong>
+            <strong id="photoCalcCal">0 Calories</strong>
           </div>
           <div class="profile-stat-pill">
             <span>Protein</span>
-            <strong id="photoCalcPro">0 g</strong>
+            <strong id="photoCalcPro">0 Grams</strong>
           </div>
           <div class="profile-stat-pill">
             <span>Carbohydrates</span>
-            <strong id="photoCalcCarb">0 g</strong>
+            <strong id="photoCalcCarb">0 Grams</strong>
           </div>
           <div class="profile-stat-pill">
             <span>Fat</span>
-            <strong id="photoCalcFat">0 g</strong>
+            <strong id="photoCalcFat">0 Grams</strong>
           </div>
         </div>
       </div>
@@ -1159,7 +1344,7 @@
       <details class="optional-details">
         <summary>Optional: Gemini API Key for Standalone GitHub Pages Scanning</summary>
         <p style="margin-top:6px; margin-bottom:6px; line-height:1.45;">
-          When hosted outside this preview (such as on your personal GitHub Pages link), automatic label scanning requires your own free Gemini API key. Your key stays strictly in this browser's local storage. Saving photos for manual entry works 100% offline with no key.
+          When hosted outside this preview (such as on your GitHub Pages link), automatic label scanning requires your own free Gemini API key. Your key stays strictly inside this browser's local storage. Saving photos for clear manual entry works offline with no key.
         </p>
         <input type="password" id="customGeminiKeyInput" class="text-input" placeholder="Paste Gemini API key (optional)" onchange="saveCustomGeminiKey(this.value)" />
       </details>
@@ -1177,9 +1362,9 @@
        BACKUP, TRANSFER & RESET MODAL
        ===================================================================== -->
   <div id="backupModal" class="modal-backdrop">
-    <div class="modal">
+    <div class="modal" style="max-width: 500px;">
       <h3>Backup and Transfer Data</h3>
-      <p>Your profile, daily targets, meal logs, workouts, hydration records, and attached photos are saved strictly on this device. Export a backup file to transfer logs to another phone or laptop.</p>
+      <p>Your profile, allergies, daily targets, meal logs, workouts, hydration records, and attached photos are saved strictly on this device. Export a backup file to transfer logs to another phone or laptop.</p>
 
       <div id="backupStatsText" class="profile-preview-box" style="margin-top:0; margin-bottom:12px; font-size:0.8rem;"></div>
 
@@ -1215,7 +1400,7 @@
   <div id="resetDayModal" class="modal-backdrop">
     <div class="modal" style="max-width: 400px;">
       <h3>Reset Selected Day</h3>
-      <p>This will clear all meals, hydration entries, and workout details logged for the currently selected date. Other dates and your daily targets will remain unchanged.</p>
+      <p>This will reset the selected date back to the 4 empty default meal sections (Breakfast, Lunch, Evening Snack, Dinner) and clear its hydration and workout logs. Other dates and your targets remain unchanged.</p>
       <div class="modal-actions">
         <button type="button" class="btn" onclick="closeModal('resetDayModal')">Cancel</button>
         <button type="button" class="btn btn-danger" onclick="confirmResetDay()">Reset Day</button>
@@ -1272,13 +1457,23 @@
       <button type="button" class="btn btn-danger btn-sm" onclick="openModal('resetDayModal')">Reset Day</button>
     </section>
 
+    <!-- Calorie Target Mode Switcher (Without Workout vs Workout-Adjusted) -->
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+      <div class="section-sub" id="calorieModeNote">Dashboard Calorie Progress View:</div>
+      <div class="mode-switch" role="group" aria-label="Calorie target view">
+        <button type="button" id="btnModeBase" class="mode-btn active" onclick="setCalorieViewMode('base')">Without Workout</button>
+        <button type="button" id="btnModeWorkout" class="mode-btn" onclick="setCalorieViewMode('workout')">Workout-Adjusted</button>
+      </div>
+    </div>
+
     <!-- Daily Dashboard Metrics -->
     <section class="metrics-grid" aria-label="Daily nutrition summary">
       <div class="metric-card wide-mobile">
         <div>
           <div class="metric-label">Calories</div>
-          <div id="valCal" class="metric-value">0</div>
+          <div id="valCal" class="metric-value">0 Calories</div>
           <div id="targetCal" class="metric-target">Target not set</div>
+          <div id="targetCalAlt" class="metric-target"></div>
         </div>
         <div>
           <div class="progress-track"><div id="barCal" class="progress-fill"></div></div>
@@ -1289,7 +1484,7 @@
       <div class="metric-card">
         <div>
           <div class="metric-label">Protein</div>
-          <div id="valPro" class="metric-value">0 g</div>
+          <div id="valPro" class="metric-value">0 Grams</div>
           <div id="targetPro" class="metric-target">Target not set</div>
         </div>
         <div>
@@ -1301,7 +1496,7 @@
       <div class="metric-card">
         <div>
           <div class="metric-label">Carbohydrates</div>
-          <div id="valCarb" class="metric-value">0 g</div>
+          <div id="valCarb" class="metric-value">0 Grams</div>
           <div id="targetCarb" class="metric-target">Target not set</div>
         </div>
         <div>
@@ -1313,7 +1508,7 @@
       <div class="metric-card">
         <div>
           <div class="metric-label">Fat</div>
-          <div id="valFat" class="metric-value">0 g</div>
+          <div id="valFat" class="metric-value">0 Grams</div>
           <div id="targetFat" class="metric-target">Target not set</div>
         </div>
         <div>
@@ -1325,7 +1520,7 @@
       <div class="metric-card">
         <div>
           <div class="metric-label">Hydration</div>
-          <div id="valWater" class="metric-value">0.00 L</div>
+          <div id="valWater" class="metric-value">0.00 Liters</div>
           <div id="targetWater" class="metric-target">Target not set</div>
         </div>
         <div>
@@ -1351,29 +1546,30 @@
           <button type="button" class="btn btn-sm" onclick="adjustWater(-250)">-250 Milliliters</button>
         </div>
         <div class="water-custom">
-          <input type="number" id="customWaterInput" class="number-input" placeholder="Custom milliliters" min="50" max="5000" style="width: 155px; min-height: 34px;" />
+          <input type="number" id="customWaterInput" class="number-input" placeholder="Custom milliliters" min="50" max="5000" style="width: 170px;" />
           <button type="button" class="btn btn-sm" onclick="addCustomWater()">Add Amount</button>
         </div>
       </div>
     </section>
 
-    <!-- Quick Add Staples -->
+    <!-- Quick Add Staples (Filtered by Meal Preference + Allergies) -->
     <section class="card" aria-label="Quick add food staples">
       <div class="section-head" style="margin-bottom: 10px;">
         <div>
           <h2 class="section-title">Quick-Add Staples</h2>
-          <div id="quickChipsSubtitle" class="section-sub">One-tap additions matched to your selected food preference.</div>
+          <div id="quickChipsSubtitle" class="section-sub">One-tap additions filtered to your meal preference and allergies.</div>
         </div>
       </div>
+      <div id="activeAllergyBadges" class="allergy-badges" style="display:none;"></div>
       <div id="quickChipsContainer" class="chips-wrap"></div>
     </section>
 
-    <!-- Daily Meal Log -->
+    <!-- Daily Meal Log (4 Default Sections + Insert Anywhere) -->
     <section class="card" aria-label="Daily meal log">
       <div class="section-head">
         <div>
           <h2 class="section-title">Meal Log</h2>
-          <div class="section-sub">Type foods with quantities (for example, "150g chicken breast, 200g cooked rice") and click Calculate, or attach a meal or packet label photo.</div>
+          <div class="section-sub">Starts with Breakfast, Lunch, Evening Snack, and Dinner. Use "Insert Meal Below" on any section to add snacks in between or meals after dinner.</div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
           <button type="button" class="btn btn-sm" onclick="openPhotoModalForNewRow()">Add Meal From Photo</button>
@@ -1390,7 +1586,7 @@
       <div class="section-head">
         <div>
           <h2 class="section-title">Workout and Energy Balance</h2>
-          <div class="section-sub">Log your gym session and estimated calories burnt to view your daily net energy balance.</div>
+          <div class="section-sub">Your baseline target excludes gym workouts. Enter today's gym burn to view both Without-Workout and Workout-Adjusted targets accurately with zero double-counting.</div>
         </div>
       </div>
 
@@ -1399,14 +1595,18 @@
           <label for="workoutSplit">Workout Session</label>
           <select id="workoutSplit" class="select-input" onchange="onWorkoutFieldChange()">
             <option value="">Rest Day (No Structured Workout)</option>
-            <option value="Push (Chest, Shoulders, Triceps)">Push (Chest, Shoulders, Triceps)</option>
-            <option value="Pull (Back, Biceps)">Pull (Back, Biceps)</option>
+            <option value="Chest and Triceps">Chest and Triceps</option>
+            <option value="Back and Biceps">Back and Biceps</option>
+            <option value="Shoulders (Lateral, Front, and Rear Deltoids)">Shoulders (Lateral, Front, and Rear Deltoids)</option>
             <option value="Legs (Quadriceps, Hamstrings, Glutes, Calves)">Legs (Quadriceps, Hamstrings, Glutes, Calves)</option>
+            <option value="Upper Body Width (Shoulders, Lats, Upper Chest)">Upper Body Width (Shoulders, Lats, Upper Chest)</option>
+            <option value="Push (Chest, Shoulders, Triceps)">Push (Chest, Shoulders, Triceps)</option>
+            <option value="Pull (Back, Rear Shoulders, Biceps)">Pull (Back, Rear Shoulders, Biceps)</option>
             <option value="Upper Body Strength">Upper Body Strength</option>
             <option value="Lower Body Strength">Lower Body Strength</option>
             <option value="Full Body Strength">Full Body Strength</option>
-            <option value="Cardio and Conditioning">Cardio and Conditioning</option>
-            <option value="Core and Mobility">Core and Mobility</option>
+            <option value="Core, Abdominals, and Conditioning">Core, Abdominals, and Conditioning</option>
+            <option value="Cardio and Walking">Cardio and Walking</option>
             <option value="Sports or Outdoor Activity">Sports or Outdoor Activity</option>
           </select>
         </div>
@@ -1422,31 +1622,66 @@
 
       <div class="field-block">
         <label for="workoutNotes">Session Notes (Optional)</label>
-        <textarea id="workoutNotes" class="textarea-input" placeholder="Record key lifts, cardio distance, or how the session felt" oninput="onWorkoutFieldChange()"></textarea>
+        <textarea id="workoutNotes" class="textarea-input" placeholder="Record key exercises, weights, sets, repetitions, or cardio distance" oninput="onWorkoutFieldChange()"></textarea>
       </div>
 
       <div class="energy-grid">
         <div class="energy-stat">
           <div class="energy-stat-label">Meal Intake</div>
           <div id="energyIntake" class="energy-stat-val">0 Calories</div>
+          <div class="energy-stat-sub">Total food logged today</div>
         </div>
         <div class="energy-stat">
           <div class="energy-stat-label">Workout Burnt</div>
           <div id="energyBurnt" class="energy-stat-val">0 Calories</div>
+          <div class="energy-stat-sub">Logged active session burn</div>
         </div>
         <div class="energy-stat">
           <div class="energy-stat-label">Net Calories</div>
           <div id="energyNet" class="energy-stat-val">0 Calories</div>
+          <div class="energy-stat-sub">Meal intake minus workout burnt</div>
         </div>
         <div class="energy-stat">
-          <div class="energy-stat-label">Workout-Adjusted Allowance</div>
-          <div id="energyAllowance" class="energy-stat-val">—</div>
+          <div class="energy-stat-label">Without-Workout Target</div>
+          <div id="energyBaseTarget" class="energy-stat-val">—</div>
+          <div class="energy-stat-sub">Rest-day baseline (no gym)</div>
+        </div>
+        <div class="energy-stat">
+          <div class="energy-stat-label">Workout-Adjusted Target</div>
+          <div id="energyWorkoutTarget" class="energy-stat-val">—</div>
+          <div class="energy-stat-sub">Baseline plus full logged burn</div>
+        </div>
+        <div class="energy-stat">
+          <div class="energy-stat-label">Conservative Gym Target</div>
+          <div id="energyConservativeTarget" class="energy-stat-val">—</div>
+          <div class="energy-stat-sub">Baseline plus 50 percent burn</div>
         </div>
       </div>
 
       <div class="info-note">
-        Factual note: Standard daily calorie targets calculated from your weekly activity level already factor in routine workouts, and wearable fitness watches frequently overestimate calories burnt. Use Net Calories and Workout-Adjusted Allowance as practical references rather than mandatory eat-back calories.
+        Data verification note: Resting energy uses Mifflin-St Jeor (1990) multiplied strictly by your non-workout lifestyle activity (1.20–1.50), so gym burn is never counted twice. Because smartwatches and fitness bands commonly overestimate strength-training calorie burn by 20 to 40 percent, the Conservative Gym Target (adding 50 percent of logged burn) is often more reliable when cutting body fat or revealing abdominal definition.
       </div>
+    </section>
+
+    <!-- Evidence-Based Training Blueprint -->
+    <section class="card" aria-label="Goal-based training blueprint">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Goal-Based Training Blueprint (Exercises, Sets, Repetitions, and Recovery)</h2>
+          <div id="blueprintSubtitle" class="section-sub">Evidence-based exercise focus, weekly volume, and recovery structure tailored to your selected goal.</div>
+        </div>
+        <div style="min-width: 240px;">
+          <select id="blueprintGoalSelect" class="select-input" aria-label="Preview training blueprint for goal" onchange="renderTrainingBlueprint(this.value)">
+            <option value="v_taper">V-Shaped Tapered Six-Pack Physique</option>
+            <option value="fat_loss">Fat Loss (Preserve Muscle)</option>
+            <option value="recomp">Body Recomposition</option>
+            <option value="maintain">Maintain Strength and Fitness</option>
+            <option value="lean_gain">Lean Muscle Gain</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="blueprintContent"></div>
     </section>
 
     <!-- Recovery Readiness (Input-Based Factual Summary) -->
@@ -1481,6 +1716,17 @@
 
   <script>
     /* =====================================================================
+       PREVENT DOUBLE-TAP & GESTURE ZOOM ON IPHONE / TOUCH DEVICES
+       ===================================================================== */
+    document.addEventListener('gesturestart', (e) => {
+      e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+    }, { passive: false });
+
+    /* =====================================================================
        STORAGE KEYS & APPLICATION STATE
        ===================================================================== */
     const STORAGE_KEYS = {
@@ -1492,16 +1738,33 @@
     };
 
     const MEAL_CATEGORIES = [
+      'Early Morning',
       'Breakfast',
       'Mid-Morning Snack',
       'Lunch',
       'Pre-Workout',
       'Post-Workout',
+      'Evening Snack',
       'Dinner',
-      'Evening Snack'
+      'After Dinner / Late Snack'
     ];
 
-    // Fallback targets only used internally before user saves their registration profile
+    const DEFAULT_DAILY_MEAL_SLOTS = [
+      'Breakfast',
+      'Lunch',
+      'Evening Snack',
+      'Dinner'
+    ];
+
+    const ALLERGY_LABELS = {
+      egg_free: 'Egg-Free',
+      lactose_free: 'Lactose-Intolerant / Dairy-Free',
+      nut_free: 'Nut-Free',
+      soy_free: 'Soy-Free',
+      gluten_free: 'Gluten-Free',
+      fish_free: 'Fish and Seafood-Free'
+    };
+
     const BLANK_TARGETS = {
       calMin: 0,
       calMax: 0,
@@ -1516,6 +1779,7 @@
 
     let appState = {
       selectedDate: getTodayIso(),
+      calorieViewMode: 'base', // 'base' (Without Workout) or 'workout' (Workout-Adjusted)
       history: {},
       targets: { ...BLANK_TARGETS },
       profile: null,
@@ -1528,7 +1792,7 @@
     };
 
     /* =====================================================================
-       OFFLINE FOOD NUTRITION DATABASE (PER 100G OR PER STANDARD UNIT)
+       OFFLINE FOOD NUTRITION DATABASE (PER 100G OR STANDARD UNIT)
        ===================================================================== */
     const FOOD_DATABASE = [
       // Proteins & Meat
@@ -1547,7 +1811,7 @@
       { keys: ['lean beef', 'beef'], unit: '100g', cal: 215, pro: 26, carb: 0, fat: 12 },
       { keys: ['turkey breast', 'turkey'], unit: '100g', cal: 135, pro: 30, carb: 0, fat: 1 },
 
-      // Protein Powders & Dairy
+      // Protein Powders & Dairy / Dairy Alternatives
       { keys: ['whey isolate', 'whey protein', 'whey'], unit: 'scoop', cal: 120, pro: 24, carb: 3, fat: 1.5 },
       { keys: ['pea protein', 'plant protein', 'vegan protein'], unit: 'scoop', cal: 125, pro: 24, carb: 3, fat: 2 },
       { keys: ['paneer', 'cottage cheese'], unit: '100g', cal: 265, pro: 18, carb: 3, fat: 20 },
@@ -1555,6 +1819,8 @@
       { keys: ['greek yogurt', 'greek yoghurt', 'skyr'], unit: '100g', cal: 65, pro: 10, carb: 3.6, fat: 0.7 },
       { keys: ['curd', 'dahi', 'yogurt', 'yoghurt'], unit: '100g', cal: 61, pro: 3.5, carb: 4.7, fat: 3.3 },
       { keys: ['buttermilk', 'moru', 'sambharam'], unit: '100ml', cal: 35, pro: 1.8, carb: 3.5, fat: 1.2 },
+      { keys: ['almond milk', 'oat milk'], unit: '100ml', cal: 30, pro: 0.8, carb: 3.5, fat: 1.4 },
+      { keys: ['soy milk'], unit: '100ml', cal: 45, pro: 3.3, carb: 3.0, fat: 1.8 },
       { keys: ['skim milk', 'toned milk'], unit: '100ml', cal: 45, pro: 3.3, carb: 4.8, fat: 1.5 },
       { keys: ['milk'], unit: '100ml', cal: 62, pro: 3.2, carb: 4.8, fat: 3.4 },
       { keys: ['cheddar', 'mozzarella', 'cheese'], unit: '100g', cal: 320, pro: 22, carb: 2, fat: 25 },
@@ -1585,12 +1851,10 @@
       { keys: ['sweet potato'], unit: '100g', cal: 86, pro: 1.6, carb: 20, fat: 0.1 },
       { keys: ['potato', 'potatoes'], unit: '100g', cal: 87, pro: 1.9, carb: 20, fat: 0.1 },
 
-      // Vegetables & Sides
+      // Vegetables & Fruits
       { keys: ['avial', 'aviyal'], unit: '100g', cal: 110, pro: 2.5, carb: 11, fat: 6.5 },
       { keys: ['thoran', 'cabbage thoran', 'beans thoran'], unit: '100g', cal: 95, pro: 2.5, carb: 9, fat: 5.5 },
       { keys: ['broccoli', 'spinach', 'mixed vegetables', 'vegetables', 'salad', 'cucumber', 'carrot', 'tomato'], unit: '100g', cal: 34, pro: 2.5, carb: 6.5, fat: 0.3 },
-
-      // Fruits
       { keys: ['ethapazham', 'nendran banana', 'kerala banana'], unit: 'piece', cal: 140, pro: 1.5, carb: 35, fat: 0.4 },
       { keys: ['banana'], unit: 'piece', cal: 105, pro: 1.3, carb: 27, fat: 0.4 },
       { keys: ['apple'], unit: 'piece', cal: 95, pro: 0.5, carb: 25, fat: 0.3 },
@@ -1600,7 +1864,7 @@
       { keys: ['papaya', 'watermelon', 'pineapple'], unit: '100g', cal: 42, pro: 0.5, carb: 10.5, fat: 0.2 },
       { keys: ['dates'], unit: 'piece', cal: 23, pro: 0.2, carb: 6, fat: 0 },
 
-      // Healthy Fats, Oils & Nuts
+      // Healthy Fats & Seeds
       { keys: ['peanut butter', 'almond butter'], unit: 'tbsp', cal: 95, pro: 3.8, carb: 3.2, fat: 8.1 },
       { keys: ['olive oil', 'coconut oil', 'ghee', 'butter', 'oil'], unit: 'tbsp', cal: 120, pro: 0, carb: 0, fat: 13.5 },
       { keys: ['coconut milk'], unit: '100ml', cal: 185, pro: 2, carb: 3, fat: 19 },
@@ -1612,46 +1876,133 @@
     ];
 
     /* =====================================================================
-       DIET-ADAPTIVE QUICK-ADD STAPLES
+       ALLERGY-TAGGED QUICK-ADD STAPLES CATALOG
+       allergens: egg_free, lactose_free, nut_free, soy_free, gluten_free, fish_free
        ===================================================================== */
-    const QUICK_STAPLES_BY_DIET = {
-      all: [
-        { label: '150g Grilled Chicken Breast', cat: 'Lunch', cal: 248, pro: 47, carb: 0, fat: 5 },
-        { label: '1 Scoop Whey Protein', cat: 'Post-Workout', cal: 120, pro: 24, carb: 3, fat: 2 },
-        { label: '3 Boiled Whole Eggs', cat: 'Breakfast', cal: 222, pro: 19, carb: 2, fat: 15 },
-        { label: '60g Rolled Oats + 1 Banana', cat: 'Breakfast', cal: 332, pro: 9, carb: 68, fat: 4 },
-        { label: '200g Cooked Rice', cat: 'Lunch', cal: 260, pro: 5, carb: 56, fat: 1 },
-        { label: '150g Greek Yogurt', cat: 'Mid-Morning Snack', cal: 98, pro: 15, carb: 5, fat: 1 },
-        { label: '1 Tbsp Peanut Butter', cat: 'Pre-Workout', cal: 95, pro: 4, carb: 3, fat: 8 }
-      ],
-      indian_kerala: [
-        { label: '150g Grilled Chicken Breast', cat: 'Lunch', cal: 248, pro: 47, carb: 0, fat: 5 },
-        { label: '1 Scoop Pea or Whey Protein', cat: 'Post-Workout', cal: 122, pro: 24, carb: 3, fat: 2 },
-        { label: '200g Matta Red Rice', cat: 'Lunch', cal: 246, pro: 5, carb: 51, fat: 2 },
-        { label: '3 Idiyappam + 150g Kadala Curry', cat: 'Breakfast', cal: 473, pro: 17, carb: 86, fat: 7 },
-        { label: '100g Paneer Bhurji / Grilled', cat: 'Dinner', cal: 265, pro: 18, carb: 3, fat: 20 },
-        { label: '50g Dry Soya Chunks (Cooked)', cat: 'Dinner', cal: 173, pro: 26, carb: 17, fat: 0 },
-        { label: '2 Chapathi + 150g Cherupayar', cat: 'Dinner', cal: 368, pro: 17, carb: 69, fat: 4 },
-        { label: '150g Kerala Fish Curry', cat: 'Lunch', cal: 203, pro: 23, carb: 6, fat: 10 }
-      ],
-      veg: [
-        { label: '1 Scoop Whey or Plant Protein', cat: 'Post-Workout', cal: 122, pro: 24, carb: 3, fat: 2 },
-        { label: '100g Low-Fat Paneer', cat: 'Lunch', cal: 170, pro: 22, carb: 4, fat: 7 },
-        { label: '50g Dry Soya Chunks (Cooked)', cat: 'Dinner', cal: 173, pro: 26, carb: 17, fat: 0 },
-        { label: '200g Greek Yogurt', cat: 'Mid-Morning Snack', cal: 130, pro: 20, carb: 7, fat: 1 },
-        { label: '200g Cooked Lentils / Dal', cat: 'Lunch', cal: 230, pro: 14, carb: 36, fat: 4 },
-        { label: '60g Rolled Oats + 250ml Milk', cat: 'Breakfast', cal: 382, pro: 16, carb: 53, fat: 12 },
-        { label: '150g Tofu Stir-Fry', cat: 'Dinner', cal: 165, pro: 17, carb: 3, fat: 10 }
-      ],
-      vegan: [
-        { label: '1 Scoop Pea Protein', cat: 'Post-Workout', cal: 125, pro: 24, carb: 3, fat: 2 },
-        { label: '150g Firm Tofu', cat: 'Lunch', cal: 165, pro: 17, carb: 3, fat: 10 },
-        { label: '50g Dry Soya Chunks (Cooked)', cat: 'Dinner', cal: 173, pro: 26, carb: 17, fat: 0 },
-        { label: '200g Cooked Chickpeas / Lentils', cat: 'Lunch', cal: 254, pro: 15, carb: 42, fat: 4 },
-        { label: '100g Tempeh', cat: 'Dinner', cal: 193, pro: 19, carb: 9, fat: 11 },
-        { label: '60g Oats + 1 Tbsp Peanut Butter', cat: 'Breakfast', cal: 322, pro: 12, carb: 44, fat: 12 },
-        { label: '200g Cooked Quinoa', cat: 'Lunch', cal: 240, pro: 9, carb: 43, fat: 4 }
-      ]
+    const QUICK_STAPLES_CATALOG = [
+      { label: '150g Grilled Chicken Breast', cat: 'Lunch', cal: 248, pro: 47, carb: 0, fat: 5, diets: ['all', 'indian_kerala'], allergens: [] },
+      { label: '1 Scoop Pea Protein Shake (Water)', cat: 'Evening Snack', cal: 125, pro: 24, carb: 3, fat: 2, diets: ['all', 'indian_kerala', 'veg', 'vegan'], allergens: [] },
+      { label: '1 Scoop Whey Protein Isolate', cat: 'Evening Snack', cal: 120, pro: 24, carb: 3, fat: 2, diets: ['all', 'indian_kerala', 'veg'], allergens: ['lactose_free'] },
+      { label: '3 Boiled Whole Eggs', cat: 'Breakfast', cal: 222, pro: 19, carb: 2, fat: 15, diets: ['all', 'indian_kerala'], allergens: ['egg_free'] },
+      { label: '150g Kerala Fish Curry', cat: 'Lunch', cal: 203, pro: 23, carb: 6, fat: 10, diets: ['all', 'indian_kerala'], allergens: ['fish_free'] },
+      { label: '200g Matta Red Rice', cat: 'Lunch', cal: 246, pro: 5, carb: 51, fat: 2, diets: ['indian_kerala', 'veg', 'vegan'], allergens: [] },
+      { label: '200g Cooked White Rice', cat: 'Lunch', cal: 260, pro: 5, carb: 56, fat: 1, diets: ['all', 'indian_kerala', 'veg', 'vegan'], allergens: [] },
+      { label: '3 Idiyappam + 150g Kadala Curry', cat: 'Breakfast', cal: 473, pro: 17, carb: 86, fat: 7, diets: ['indian_kerala', 'veg', 'vegan'], allergens: [] },
+      { label: '2 Chapathi + 150g Cherupayar', cat: 'Dinner', cal: 368, pro: 17, carb: 69, fat: 4, diets: ['indian_kerala', 'veg', 'vegan'], allergens: ['gluten_free'] },
+      { label: '100g Paneer Grilled', cat: 'Dinner', cal: 265, pro: 18, carb: 3, fat: 20, diets: ['indian_kerala', 'veg'], allergens: ['lactose_free'] },
+      { label: '50g Dry Soya Chunks (Cooked)', cat: 'Dinner', cal: 173, pro: 26, carb: 17, fat: 0, diets: ['all', 'indian_kerala', 'veg', 'vegan'], allergens: ['soy_free'] },
+      { label: '150g Firm Tofu Stir-Fry', cat: 'Dinner', cal: 165, pro: 17, carb: 3, fat: 10, diets: ['all', 'veg', 'vegan'], allergens: ['soy_free'] },
+      { label: '150g Greek Yogurt', cat: 'Evening Snack', cal: 98, pro: 15, carb: 5, fat: 1, diets: ['all', 'veg'], allergens: ['lactose_free'] },
+      { label: '60g Rolled Oats + 1 Banana (Water)', cat: 'Breakfast', cal: 332, pro: 9, carb: 68, fat: 4, diets: ['all', 'indian_kerala', 'veg', 'vegan'], allergens: [] },
+      { label: '200g Cooked Chickpeas or Lentils', cat: 'Lunch', cal: 254, pro: 15, carb: 42, fat: 4, diets: ['all', 'indian_kerala', 'veg', 'vegan'], allergens: [] },
+      { label: '200g Cooked Quinoa + Roasted Vegetables', cat: 'Dinner', cal: 274, pro: 11, carb: 49, fat: 4, diets: ['all', 'veg', 'vegan'], allergens: [] },
+      { label: '1 Tablespoon Peanut Butter + 1 Apple', cat: 'Evening Snack', cal: 190, pro: 4, carb: 28, fat: 8, diets: ['all', 'veg', 'vegan'], allergens: ['nut_free'] },
+      { label: '200g Boiled Sweet Potato', cat: 'Evening Snack', cal: 172, pro: 3, carb: 40, fat: 0, diets: ['all', 'indian_kerala', 'veg', 'vegan'], allergens: [] }
+    ];
+
+    /* =====================================================================
+       EVIDENCE-BASED TRAINING BLUEPRINTS (REAL SPORTS SCIENCE DATA)
+       ===================================================================== */
+    const TRAINING_BLUEPRINTS = {
+      v_taper: {
+        title: 'V-Shaped Tapered Six-Pack Physique',
+        summary: 'Maximizes upper-body width (side deltoids, latissimus dorsi, and upper chest) while maintaining a narrow waist and reducing total body fat to reveal abdominal definition.',
+        exercises: [
+          '<strong>Lateral Deltoids (Shoulder Width):</strong> Dumbbell or Cable Lateral Raises — 4 sets × 12 to 15 repetitions (60 to 75 seconds rest).',
+          '<strong>Upper Back Width (Latissimus Dorsi):</strong> Pull-Ups or Wide-Grip Lat Pulldowns — 4 sets × 6 to 10 repetitions (2 to 3 minutes rest) plus Chest-Supported Rows — 3 sets × 8 to 12 repetitions.',
+          '<strong>Upper Chest and Shoulders:</strong> Incline Dumbbell Press — 4 sets × 6 to 10 repetitions (2 to 3 minutes rest) plus Seated Overhead Press — 3 sets × 8 to 10 repetitions.',
+          '<strong>Abdominal Thickness (Without Waist Bulk):</strong> Hanging Leg Raises — 3 sets × 10 to 15 repetitions and Cable Crunches — 3 sets × 12 to 15 repetitions (60 to 90 seconds rest). Avoid heavy weighted side-bends if keeping the waist narrow.',
+          '<strong>Balanced Lower Body:</strong> Back Squat or Leg Press — 3 to 4 sets × 6 to 10 repetitions plus Romanian Deadlifts — 3 sets × 8 to 10 repetitions (2 to 3 minutes rest).'
+        ],
+        volume: [
+          '<strong>Weekly Working Sets:</strong> 12 to 18 hard sets per week for priority upper-body muscles (lateral delts, lats, upper chest); 8 to 12 sets per week for abdominals and lower body.',
+          '<strong>Training Frequency:</strong> Train each major muscle group 2 times per week (for example, Upper/Lower 4-day split or Push/Pull/Legs/Upper 4-to-5-day split).',
+          '<strong>Effort Level:</strong> Leave 1 to 2 repetitions in reserve (RIR 1 to 2) on most working sets and progress weight or repetitions weekly.',
+          '<strong>Daily Steps and Cardio:</strong> 8,000 to 10,000 daily steps plus 2 to 3 low-impact conditioning sessions (20 to 30 minutes) to support fat loss without impairing leg recovery.'
+        ],
+        recovery: [
+          '<strong>Muscle Recovery Window:</strong> Allow 48 to 72 hours before training the same muscle group heavily again.',
+          '<strong>Sleep Requirement:</strong> 7 to 9 hours per night; sleep restriction increases hunger hormones and impairs muscle retention during a calorie deficit.',
+          '<strong>Six-Pack Body-Fat Reality:</strong> Spot reduction is physiologically impossible. Abdominal exercises build muscle thickness, while sustained calorie control lowers overall body fat to roughly 10 to 14 percent in males and 18 to 22 percent in females where abdominal definition becomes visible.',
+          '<strong>Deload Timing:</strong> Take a lighter deload week (30 to 50 percent fewer sets) every 6 to 8 weeks of hard training.'
+        ]
+      },
+      fat_loss: {
+        title: 'Fat Loss (Muscle Preservation)',
+        summary: 'Uses heavy compound resistance training and high protein intake to preserve lean muscle mass while a consistent calorie deficit drives body-fat reduction.',
+        exercises: [
+          '<strong>Lower Body Compounds:</strong> Squats or Leg Press — 3 sets × 6 to 10 repetitions; Romanian Deadlifts or Leg Curls — 3 sets × 8 to 12 repetitions (2 to 3 minutes rest).',
+          '<strong>Upper Body Push:</strong> Flat or Incline Press — 3 sets × 6 to 10 repetitions; Overhead Press — 3 sets × 8 to 10 repetitions (2 to 3 minutes rest).',
+          '<strong>Upper Body Pull:</strong> Lat Pulldowns or Pull-Ups — 3 sets × 6 to 10 repetitions; Barbell or Cable Rows — 3 sets × 8 to 12 repetitions (2 to 3 minutes rest).',
+          '<strong>Core and Posture:</strong> Planks or Dead Bugs — 3 sets × 30 to 60 seconds; Face Pulls — 3 sets × 12 to 15 repetitions (60 seconds rest).'
+        ],
+        volume: [
+          '<strong>Weekly Working Sets:</strong> 10 to 14 hard sets per major muscle group per week—sufficient to preserve strength and muscle without excessive fatigue during a deficit.',
+          '<strong>Training Frequency:</strong> 3 to 4 resistance sessions per week (Full Body 3x or Upper/Lower 4x).',
+          '<strong>Effort Level:</strong> Focus on maintaining strength on primary lifts (1 to 2 repetitions in reserve) rather than chasing exhaustion.',
+          '<strong>Low-Impact Activity:</strong> Brisk walking (7,500 to 10,000 steps per day) increases daily energy expenditure with minimal recovery cost.'
+        ],
+        recovery: [
+          '<strong>Muscle Recovery Window:</strong> 48 hours minimum between intense sessions targeting the same muscles.',
+          '<strong>Sleep and Stress:</strong> 7 to 9 hours nightly to protect lean tissue and regulate appetite.',
+          '<strong>Protein Priority:</strong> Maintain 1.8 to 2.2 grams of protein per kilogram of reference body weight daily to protect muscle mass.',
+          '<strong>Pace of Fat Loss:</strong> Aim for a sustainable loss of 0.5 to 1.0 percent of body weight per week.'
+        ]
+      },
+      recomp: {
+        title: 'Body Recomposition (Build Muscle While Losing Fat)',
+        summary: 'Combines progressive hypertrophy training, a mild calorie deficit, and high protein to gradually improve muscle-to-fat ratio.',
+        exercises: [
+          '<strong>Compound Foundation:</strong> Squats, Romanian Deadlifts, Bench or Incline Press, Overhead Press, Pull-Ups or Lat Pulldowns, and Chest-Supported Rows — 3 to 4 sets × 6 to 10 repetitions (2 to 3 minutes rest).',
+          '<strong>Hypertrophy Accessories:</strong> Lateral Raises, Rear Delt Flyes, Biceps Curls, Triceps Extensions, Calf Raises, and Weighted Core Crunches — 3 sets × 10 to 15 repetitions (60 to 90 seconds rest).'
+        ],
+        volume: [
+          '<strong>Weekly Working Sets:</strong> 12 to 16 hard sets per major muscle group per week.',
+          '<strong>Training Frequency:</strong> 4 sessions per week (Upper/Lower split) hitting every muscle twice weekly.',
+          '<strong>Effort Level:</strong> Progressive overload with 1 to 2 repetitions in reserve on compounds and 0 to 1 on safe isolation exercises.'
+        ],
+        recovery: [
+          '<strong>Muscle Recovery Window:</strong> 48 to 72 hours between repeated muscle-group workouts.',
+          '<strong>Sleep and Protein:</strong> Strictly prioritize 7.5 to 9 hours of sleep and 1.9 to 2.2 grams of protein per kilogram reference weight daily.',
+          '<strong>Tracking Progress:</strong> Because muscle gain and fat loss offset each other on the scale, track waist circumference and gym lift progression every 2 weeks.'
+        ]
+      },
+      maintain: {
+        title: 'Maintain Strength, Muscle, and Health',
+        summary: 'Balances resistance training, cardiovascular health, and mobility at maintenance calories for sustainable long-term fitness.',
+        exercises: [
+          '<strong>Full-Body Strength Pillars:</strong> 1 Squat pattern, 1 Hip-Hinge pattern, 1 Horizontal Push, 1 Horizontal Pull, 1 Vertical Push, and 1 Vertical Pull — 3 sets × 6 to 12 repetitions each (2 minutes rest).',
+          '<strong>Cardiovascular Conditioning:</strong> 150 minutes per week of moderate-intensity aerobic work (Zone 2 brisk walking, cycling, or jogging) per World Health Organization guidelines.'
+        ],
+        volume: [
+          '<strong>Weekly Working Sets:</strong> 8 to 12 hard sets per major muscle group per week maintains muscle mass reliably.',
+          '<strong>Training Frequency:</strong> 3 resistance sessions plus 2 to 3 aerobic/mobility sessions per week.',
+          '<strong>Effort Level:</strong> Moderate-to-hard sets (2 repetitions in reserve) with clean technique.'
+        ],
+        recovery: [
+          '<strong>Muscle Recovery Window:</strong> 48 hours between strength sessions.',
+          '<strong>Sleep and Hydration:</strong> 7 to 9 hours of sleep nightly and steady daily hydration.',
+          '<strong>Sustainability:</strong> Maintenance is the ideal phase to refine lifting technique, heal minor aches, and keep body weight within ±1 kilogram.'
+        ]
+      },
+      lean_gain: {
+        title: 'Lean Muscle Gain (Hypertrophy Focus)',
+        summary: 'Pairs a controlled calorie surplus with progressive high-quality hypertrophy volume to maximize muscle growth while minimizing excess fat gain.',
+        exercises: [
+          '<strong>Primary Hypertrophy Compounds:</strong> Incline and Flat Pressing, Weighted Pull-Ups or Lat Pulldowns, Barbell or Machine Rows, Squats or Hack Squats, and Romanian Deadlifts — 3 to 4 sets × 6 to 10 repetitions (2 to 3 minutes rest).',
+          '<strong>Targeted Isolation Work:</strong> Lateral Raises, Rear Deltoid Rows, Hamstring Curls, Leg Extensions, Biceps Curls, Triceps Pressdowns, and Standing Calf Raises — 3 to 4 sets × 10 to 15 repetitions (60 to 90 seconds rest).'
+        ],
+        volume: [
+          '<strong>Weekly Working Sets:</strong> 14 to 20 hard sets per priority muscle group per week, spread across 2 sessions per muscle group.',
+          '<strong>Training Frequency:</strong> 4 to 5 days per week (Upper/Lower or Push/Pull/Legs rotation).',
+          '<strong>Effort Level:</strong> Train close to failure (0 to 2 repetitions in reserve) and log every set to beat previous weight or repetitions over time.'
+        ],
+        recovery: [
+          '<strong>Muscle Recovery Window:</strong> 48 to 72 hours per muscle group; avoid adding extra junk sets if performance drops.',
+          '<strong>Sleep and Fuel:</strong> 7.5 to 9 hours of sleep nightly plus adequate carbohydrates around workouts to fuel training quality.',
+          '<strong>Target Weight-Gain Pace:</strong> Aim for roughly 0.25 to 0.5 percent of body weight gained per week to keep gains mostly lean tissue; deload every 6 to 8 weeks.'
+        ]
+      }
     };
 
     /* =====================================================================
@@ -1686,9 +2037,26 @@
       });
     }
 
+    function createMealObject(category = 'Lunch', prefill = null) {
+      return {
+        id: 'meal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        category: prefill?.category || category,
+        description: prefill?.description || '',
+        cal: prefill?.cal ?? 0,
+        pro: prefill?.pro ?? 0,
+        carb: prefill?.carb ?? 0,
+        fat: prefill?.fat ?? 0,
+        photoDataUrl: prefill?.photoDataUrl || null
+      };
+    }
+
+    function createDefaultMeals() {
+      return DEFAULT_DAILY_MEAL_SLOTS.map((slot) => createMealObject(slot));
+    }
+
     function createEmptyDay() {
       return {
-        meals: [],
+        meals: createDefaultMeals(),
         waterMl: 0,
         workout: {
           split: '',
@@ -1704,7 +2072,9 @@
         appState.history[isoDate] = createEmptyDay();
       }
       const day = appState.history[isoDate];
-      if (!Array.isArray(day.meals)) day.meals = [];
+      if (!Array.isArray(day.meals) || day.meals.length === 0) {
+        day.meals = createDefaultMeals();
+      }
       if (typeof day.waterMl !== 'number' || Number.isNaN(day.waterMl)) day.waterMl = 0;
       if (!day.workout) {
         day.workout = { split: '', minutes: 0, burnt: 0, notes: '' };
@@ -1763,6 +2133,7 @@
         if (rawProfile) {
           const parsedP = JSON.parse(rawProfile);
           if (parsedP && typeof parsedP === 'object') {
+            if (!Array.isArray(parsedP.allergies)) parsedP.allergies = [];
             appState.profile = parsedP;
           }
         }
@@ -1817,7 +2188,7 @@
     }
 
     /* =====================================================================
-       THEME SWITCHING
+       THEME & CALORIE VIEW MODE
        ===================================================================== */
     function applyTheme(theme, persist = true) {
       document.documentElement.setAttribute('data-theme', theme);
@@ -1835,6 +2206,13 @@
       applyTheme(current === 'dark' ? 'light' : 'dark', true);
     }
 
+    function setCalorieViewMode(mode) {
+      appState.calorieViewMode = mode === 'workout' ? 'workout' : 'base';
+      document.getElementById('btnModeBase').classList.toggle('active', appState.calorieViewMode === 'base');
+      document.getElementById('btnModeWorkout').classList.toggle('active', appState.calorieViewMode === 'workout');
+      renderSummaryAndRecovery();
+    }
+
     /* =====================================================================
        MODAL CONTROLS
        ===================================================================== */
@@ -1849,66 +2227,106 @@
     }
 
     /* =====================================================================
-       PROFILE & SCIENTIFIC MACRO CALCULATOR (BLANK ON FIRST LAUNCH)
+       VERIFIED SCIENTIFIC MACRO & CALORIE CALCULATOR (ZERO DOUBLE-COUNTING)
+       Sources:
+       - Mifflin-St Jeor (1990) for Resting Metabolic Rate (BMR)
+       - Non-workout lifestyle multiplier (1.20–1.50) for Rest-Day TDEE
+       - ISSN Position Stand on Protein & Exercise (1.6–2.2 g/kg reference weight)
        ===================================================================== */
-    function computeTargetsFromProfile(sex, age, heightCm, weightKg, activityFactor, goal) {
-      // Mifflin-St Jeor Equation for Resting BMR
+    function computeTargetsFromProfile(sex, age, heightCm, weightKg, nonWorkoutFactor, goal) {
+      // 1. Mifflin-St Jeor Resting Metabolic Rate (BMR)
       const bmrRaw = (10 * weightKg) + (6.25 * heightCm) - (5 * age) + (sex === 'male' ? 5 : -161);
       const bmr = Math.round(bmrRaw);
-      const tdee = Math.round(bmrRaw * activityFactor);
 
-      // Calorie adjustment and protein scaling based on goal
-      let targetCalMid = tdee;
+      // 2. Without-Workout Maintenance (Rest-Day TDEE — strictly excludes gym sessions)
+      const restDayMaintenance = Math.round(bmrRaw * nonWorkoutFactor);
+
+      // 3. Reference Weight for Protein Scaling (prevents over-prescribing protein at BMI > 30)
+      const heightM = heightCm / 100;
+      const bmi = weightKg / (heightM * heightM);
+      let proteinRefWeight = weightKg;
+      let usedAdjustedWeight = false;
+      if (bmi > 30) {
+        const refNormalWeight = 24 * heightM * heightM;
+        proteinRefWeight = refNormalWeight + 0.4 * (weightKg - refNormalWeight);
+        usedAdjustedWeight = true;
+      }
+
+      // 4. Goal-Specific Daily Calorie Adjustment (applied to Rest-Day Maintenance)
+      const minSafeCal = sex === 'male' ? 1450 : 1200;
+      let targetCalMid = restDayMaintenance;
       let proPerKgMin = 1.6;
       let proPerKgMax = 2.0;
+      let fatPerKgMin = 0.65;
+      let fatPerKgMax = 0.85;
       let waterMlPerKg = 35;
 
-      if (goal === 'fat_loss') {
-        targetCalMid = Math.max(sex === 'male' ? 1450 : 1200, Math.round(tdee - 450));
-        proPerKgMin = 1.8;
-        proPerKgMax = 2.2;
-        waterMlPerKg = 38;
-      } else if (goal === 'recomp') {
-        targetCalMid = Math.max(sex === 'male' ? 1500 : 1250, Math.round(tdee - 200));
+      if (goal === 'v_taper') {
+        // Moderate, muscle-sparing deficit (~15% below non-workout maintenance, capped at 300–400 kcal)
+        const deficit = Math.min(400, Math.max(250, Math.round(restDayMaintenance * 0.15)));
+        targetCalMid = Math.max(minSafeCal, restDayMaintenance - deficit);
         proPerKgMin = 1.9;
         proPerKgMax = 2.2;
+        fatPerKgMin = 0.65;
+        fatPerKgMax = 0.80;
+        waterMlPerKg = 38;
+      } else if (goal === 'fat_loss') {
+        const deficit = Math.min(500, Math.max(300, Math.round(restDayMaintenance * 0.20)));
+        targetCalMid = Math.max(minSafeCal, restDayMaintenance - deficit);
+        proPerKgMin = 1.8;
+        proPerKgMax = 2.2;
+        fatPerKgMin = 0.65;
+        fatPerKgMax = 0.80;
+        waterMlPerKg = 38;
+      } else if (goal === 'recomp') {
+        const deficit = Math.min(250, Math.max(150, Math.round(restDayMaintenance * 0.10)));
+        targetCalMid = Math.max(minSafeCal, restDayMaintenance - deficit);
+        proPerKgMin = 1.9;
+        proPerKgMax = 2.2;
+        fatPerKgMin = 0.65;
+        fatPerKgMax = 0.85;
         waterMlPerKg = 38;
       } else if (goal === 'maintain') {
-        targetCalMid = tdee;
-        proPerKgMin = 1.5;
-        proPerKgMax = 1.9;
+        targetCalMid = restDayMaintenance;
+        proPerKgMin = 1.6;
+        proPerKgMax = 2.0;
+        fatPerKgMin = 0.70;
+        fatPerKgMax = 0.90;
         waterMlPerKg = 35;
       } else if (goal === 'lean_gain') {
-        targetCalMid = Math.round(tdee + 275);
+        const surplus = Math.min(300, Math.max(200, Math.round(restDayMaintenance * 0.12)));
+        targetCalMid = restDayMaintenance + surplus;
         proPerKgMin = 1.7;
         proPerKgMax = 2.1;
+        fatPerKgMin = 0.70;
+        fatPerKgMax = 0.90;
         waterMlPerKg = 39;
       }
 
       const calMin = Math.round((targetCalMid - 75) / 10) * 10;
       const calMax = Math.round((targetCalMid + 75) / 10) * 10;
 
-      const proMin = Math.round(weightKg * proPerKgMin);
-      const proMax = Math.round(weightKg * proPerKgMax);
+      const proMin = Math.round(proteinRefWeight * proPerKgMin);
+      const proMax = Math.round(proteinRefWeight * proPerKgMax);
 
-      // Healthy fat floor ~0.65 g/kg to ~0.9 g/kg
-      const fatMin = Math.max(35, Math.round(weightKg * 0.65));
-      const fatMax = Math.max(fatMin + 12, Math.round(weightKg * 0.9));
+      // Fat floor respecting essential hormone health (20–30% of calories or 0.65–0.85 g/kg)
+      const fatMin = Math.max(sex === 'male' ? 40 : 35, Math.round(proteinRefWeight * fatPerKgMin));
+      const fatMax = Math.max(fatMin + 10, Math.round(proteinRefWeight * fatPerKgMax));
 
-      // Remaining calories allocated to carbohydrates
+      // Carbohydrates derived strictly from remaining calories so macro calories match target calories
       const midPro = (proMin + proMax) / 2;
       const midFat = (fatMin + fatMax) / 2;
-      const remainingCalForCarbs = Math.max(200, targetCalMid - (midPro * 4) - (midFat * 9));
+      const remainingCalForCarbs = Math.max(240, targetCalMid - (midPro * 4) - (midFat * 9));
       const midCarb = Math.round(remainingCalForCarbs / 4);
-      const carbMin = Math.max(40, midCarb - 20);
+      const carbMin = Math.max(50, midCarb - 20);
       const carbMax = midCarb + 20;
 
-      // Daily hydration target in liters
-      const waterLiters = Math.min(5.0, Math.max(2.0, roundNum((weightKg * waterMlPerKg) / 1000, 1)));
+      // Baseline daily hydration target in liters (35–39 ml/kg, clamped 2.0–4.5 L)
+      const waterLiters = Math.min(4.5, Math.max(2.0, roundNum((proteinRefWeight * waterMlPerKg) / 1000, 1)));
 
       return {
         bmr,
-        tdee,
+        restDayMaintenance,
         calMin,
         calMax,
         proMin,
@@ -1917,8 +2335,21 @@
         carbMax,
         fatMin,
         fatMax,
-        waterLiters
+        waterLiters,
+        usedAdjustedWeight
       };
+    }
+
+    function getSelectedAllergiesFromForm() {
+      const checked = Array.from(document.querySelectorAll('input[name="pAllergy"]:checked'));
+      return checked.map((el) => el.value);
+    }
+
+    function setSelectedAllergiesInForm(allergies = []) {
+      const set = new Set(Array.isArray(allergies) ? allergies : []);
+      document.querySelectorAll('input[name="pAllergy"]').forEach((el) => {
+        el.checked = set.has(el.value);
+      });
     }
 
     function openProfileModal(isFirstRun = false) {
@@ -1930,28 +2361,33 @@
       errEl.textContent = '';
 
       if (isFirstRun || !appState.profile) {
-        // Strictly leave every field blank—no dummy or pre-filled personal values
+        // Strictly leave all fields and dropdowns blank — zero dummy values
         titleEl.textContent = 'Welcome to Macro and Fitness';
-        descEl.textContent = 'Enter your details below to calculate your personalized daily calorie, macronutrient, and hydration limits. All information is saved privately on your own device.';
+        descEl.textContent = 'Enter your details below to calculate your personalized Without-Workout (Rest Day) and Workout-Adjusted calorie, macronutrient, and hydration limits. Everything is saved privately on your own device.';
         document.getElementById('pName').value = '';
         document.getElementById('pSex').value = '';
         document.getElementById('pAge').value = '';
         document.getElementById('pDiet').value = '';
+        setSelectedAllergiesInForm([]);
         document.getElementById('pHeight').value = '';
         document.getElementById('pWeight').value = '';
         document.getElementById('pActivity').value = '';
         document.getElementById('pGoal').value = '';
         cancelBtn.style.display = isFirstRun ? 'none' : 'inline-flex';
       } else {
-        titleEl.textContent = 'Profile and Fitness Goals';
-        descEl.textContent = 'Update your body measurements, activity level, or fitness goal to recalculate your daily limits.';
+        titleEl.textContent = 'Profile, Allergies, and Fitness Goals';
+        descEl.textContent = 'Update your measurements, dietary restrictions, non-workout activity, or fitness goal to recalculate your daily limits.';
         document.getElementById('pName').value = appState.profile.name || '';
         document.getElementById('pSex').value = appState.profile.sex || '';
         document.getElementById('pAge').value = appState.profile.age || '';
         document.getElementById('pDiet').value = appState.profile.diet || '';
+        setSelectedAllergiesInForm(appState.profile.allergies || []);
         document.getElementById('pHeight').value = appState.profile.heightCm || '';
         document.getElementById('pWeight').value = appState.profile.weightKg || '';
-        document.getElementById('pActivity').value = appState.profile.activity ? String(appState.profile.activity) : '';
+        // Map any legacy activity values cleanly if present
+        const actStr = appState.profile.activity ? String(appState.profile.activity) : '';
+        const validActs = ['1.2', '1.3', '1.4', '1.5'];
+        document.getElementById('pActivity').value = validActs.includes(actStr) ? actStr : '';
         document.getElementById('pGoal').value = appState.profile.goal || '';
         cancelBtn.style.display = 'inline-flex';
       }
@@ -1968,13 +2404,12 @@
       const activity = parseFloat(document.getElementById('pActivity').value);
       const goal = document.getElementById('pGoal').value;
 
-      // Live unit conversion helpers
       const hHelper = document.getElementById('pHeightHelper');
       if (heightCm >= 100 && heightCm <= 250) {
         const totalInches = heightCm / 2.54;
         const feet = Math.floor(totalInches / 12);
         const inches = Math.round(totalInches % 12);
-        hHelper.textContent = `Approximately ${feet} ft ${inches} in`;
+        hHelper.textContent = `Approximately ${feet} feet ${inches} inches`;
       } else {
         hHelper.textContent = '';
       }
@@ -1997,24 +2432,24 @@
 
       const badge = document.getElementById('previewStatusBadge');
       if (!valid) {
-        badge.textContent = 'Enter all required fields to calculate';
+        badge.textContent = 'Enter required fields to calculate';
         document.getElementById('prevBmr').textContent = '—';
         document.getElementById('prevTdee').textContent = '—';
         document.getElementById('prevCal').textContent = '—';
+        document.getElementById('prevGymCal').textContent = '—';
         document.getElementById('prevPro').textContent = '—';
-        document.getElementById('prevCarb').textContent = '—';
-        document.getElementById('prevFatWater').textContent = '—';
+        document.getElementById('prevMacroWater').textContent = '—';
         return;
       }
 
       const calc = computeTargetsFromProfile(sex, age, heightCm, weightKg, activity, goal);
-      badge.textContent = 'Ready to apply';
+      badge.textContent = 'Verified calculation ready';
       document.getElementById('prevBmr').textContent = `${calc.bmr} Calories`;
-      document.getElementById('prevTdee').textContent = `${calc.tdee} Calories`;
-      document.getElementById('prevCal').textContent = `${calc.calMin}–${calc.calMax}`;
-      document.getElementById('prevPro').textContent = `${calc.proMin}–${calc.proMax} g`;
-      document.getElementById('prevCarb').textContent = `${calc.carbMin}–${calc.carbMax} g`;
-      document.getElementById('prevFatWater').textContent = `${calc.fatMin}–${calc.fatMax} g · ${calc.waterLiters} L`;
+      document.getElementById('prevTdee').textContent = `${calc.restDayMaintenance} Calories`;
+      document.getElementById('prevCal').textContent = `${calc.calMin}–${calc.calMax} Calories`;
+      document.getElementById('prevGymCal').textContent = `${calc.calMin + 350}–${calc.calMax + 350} Calories`;
+      document.getElementById('prevPro').textContent = `${calc.proMin}–${calc.proMax} Grams`;
+      document.getElementById('prevMacroWater').textContent = `${calc.carbMin}–${calc.carbMax}g Carbs · ${calc.fatMin}–${calc.fatMax}g Fat · ${calc.waterLiters} Liters`;
     }
 
     function saveProfileAndTargets() {
@@ -2022,6 +2457,7 @@
       const sex = document.getElementById('pSex').value;
       const age = parseFloat(document.getElementById('pAge').value);
       const diet = document.getElementById('pDiet').value;
+      const allergies = getSelectedAllergiesFromForm();
       const heightCm = parseFloat(document.getElementById('pHeight').value);
       const weightKg = parseFloat(document.getElementById('pWeight').value);
       const activity = parseFloat(document.getElementById('pActivity').value);
@@ -2030,10 +2466,10 @@
       const errEl = document.getElementById('profileErrorMsg');
       const missing = [];
       if (!sex) missing.push('Biological Sex');
-      if (!age || age < 14 || age > 100) missing.push('Age (14–100)');
-      if (!heightCm || heightCm < 100 || heightCm > 250) missing.push('Height in cm (100–250)');
-      if (!weightKg || weightKg < 30 || weightKg > 250) missing.push('Weight in kg (30–250)');
-      if (!activity) missing.push('Weekly Activity Level');
+      if (!age || age < 14 || age > 100) missing.push('Age (14 to 100)');
+      if (!heightCm || heightCm < 100 || heightCm > 250) missing.push('Height in Centimeters (100 to 250)');
+      if (!weightKg || weightKg < 30 || weightKg > 250) missing.push('Weight in Kilograms (30 to 250)');
+      if (!activity) missing.push('Daily Non-Workout Lifestyle Activity');
       if (!goal) missing.push('Primary Fitness Goal');
 
       if (missing.length > 0) {
@@ -2050,12 +2486,13 @@
         sex,
         age,
         diet: diet || 'all',
+        allergies,
         heightCm,
         weightKg,
         activity,
         goal,
         bmr: calc.bmr,
-        tdee: calc.tdee
+        tdee: calc.restDayMaintenance
       };
 
       appState.targets = {
@@ -2074,7 +2511,7 @@
       saveTargetsToStorage();
       closeModal('profileModal');
       renderAll();
-      showToast('Personalized daily targets calculated and saved.');
+      showToast('Personalized targets and training blueprint saved.');
     }
 
     /* =====================================================================
@@ -2109,7 +2546,7 @@
       saveTargetsToStorage();
       closeModal('targetsModal');
       renderAll();
-      showToast('Daily targets updated.');
+      showToast('Without-Workout baseline targets updated.');
     }
 
     /* =====================================================================
@@ -2138,7 +2575,7 @@
       saveHistory();
       closeModal('resetDayModal');
       renderAll();
-      showToast('Selected day cleared.');
+      showToast('Selected day reset to 4 empty default meal sections.');
     }
 
     /* =====================================================================
@@ -2164,20 +2601,42 @@
     }
 
     /* =====================================================================
-       MEAL LOG & OFFLINE PARSER
+       MEAL LOG: 4 DEFAULT SECTIONS + FLEXIBLE INSERTION + OFFLINE PARSER
        ===================================================================== */
-    function addMealRow(prefill = null) {
-      const day = getDayData(appState.selectedDate);
-      const row = {
-        id: 'meal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-        category: prefill?.category || 'Lunch',
-        description: prefill?.description || '',
-        cal: prefill?.cal ?? 0,
-        pro: prefill?.pro ?? 0,
-        carb: prefill?.carb ?? 0,
-        fat: prefill?.fat ?? 0,
-        photoDataUrl: prefill?.photoDataUrl || null
+    function suggestCategoryAfter(currentCategory) {
+      const nextMap = {
+        'Early Morning': 'Breakfast',
+        'Breakfast': 'Mid-Morning Snack',
+        'Mid-Morning Snack': 'Lunch',
+        'Lunch': 'Pre-Workout',
+        'Pre-Workout': 'Post-Workout',
+        'Post-Workout': 'Evening Snack',
+        'Evening Snack': 'Dinner',
+        'Dinner': 'After Dinner / Late Snack',
+        'After Dinner / Late Snack': 'After Dinner / Late Snack'
       };
+      return nextMap[currentCategory] || 'Mid-Morning Snack';
+    }
+
+    function addMealRow(prefill = null, insertAfterRowId = null) {
+      const day = getDayData(appState.selectedDate);
+      let newCategory = prefill?.category || 'After Dinner / Late Snack';
+
+      if (insertAfterRowId) {
+        const idx = day.meals.findIndex((m) => m.id === insertAfterRowId);
+        if (idx !== -1) {
+          newCategory = prefill?.category || suggestCategoryAfter(day.meals[idx].category);
+          const row = createMealObject(newCategory, prefill);
+          day.meals.splice(idx + 1, 0, row);
+          saveHistory();
+          renderMeals();
+          renderSummaryAndRecovery();
+          showToast(`Inserted ${row.category} section.`);
+          return row;
+        }
+      }
+
+      const row = createMealObject(newCategory, prefill);
       day.meals.push(row);
       saveHistory();
       renderMeals();
@@ -2186,14 +2645,30 @@
     }
 
     function addQuickStaple(item) {
-      addMealRow({
-        category: item.cat,
-        description: item.label,
-        cal: item.cal,
-        pro: item.pro,
-        carb: item.carb,
-        fat: item.fat
-      });
+      const day = getDayData(appState.selectedDate);
+      // Fill an empty default slot of the same meal category if available, otherwise insert neatly
+      const emptySlot = day.meals.find(
+        (m) => m.category === item.cat && !m.description.trim() && Number(m.cal) === 0 && !m.photoDataUrl
+      );
+      if (emptySlot) {
+        emptySlot.description = item.label;
+        emptySlot.cal = item.cal;
+        emptySlot.pro = item.pro;
+        emptySlot.carb = item.carb;
+        emptySlot.fat = item.fat;
+        saveHistory();
+        renderMeals();
+        renderSummaryAndRecovery();
+      } else {
+        addMealRow({
+          category: item.cat,
+          description: item.label,
+          cal: item.cal,
+          pro: item.pro,
+          carb: item.carb,
+          fat: item.fat
+        });
+      }
       showToast(`Added ${item.label}.`);
     }
 
@@ -2212,11 +2687,22 @@
 
     function removeMealRow(rowId) {
       const day = getDayData(appState.selectedDate);
-      day.meals = day.meals.filter((m) => m.id !== rowId);
+      if (day.meals.length <= 1) {
+        // Clear the last remaining row instead of leaving a completely blank log
+        const only = day.meals[0];
+        only.description = '';
+        only.cal = 0;
+        only.pro = 0;
+        only.carb = 0;
+        only.fat = 0;
+        only.photoDataUrl = null;
+      } else {
+        day.meals = day.meals.filter((m) => m.id !== rowId);
+      }
       saveHistory();
       renderMeals();
       renderSummaryAndRecovery();
-      showToast('Meal row removed.');
+      showToast('Meal row updated.');
     }
 
     function removeRowPhoto(rowId) {
@@ -2233,7 +2719,6 @@
       const text = (description || '').toLowerCase().trim();
       if (!text) return null;
 
-      // Split into segments on commas, plus signs, newlines, or " and "
       const segments = text.split(/,|\+|\n|\band\b/g).map((s) => s.trim()).filter(Boolean);
       let totalCal = 0;
       let totalPro = 0;
@@ -2257,7 +2742,6 @@
         if (!bestFood) continue;
         matchedCount++;
 
-        // Extract quantity and unit from segment
         const gramMatch = seg.match(/(\d+(?:\.\d+)?)\s*(?:g|gm|gms|gram|grams)\b/);
         const mlMatch = seg.match(/(\d+(?:\.\d+)?)\s*(?:ml|milliliter|milliliters)\b/);
         const tbspMatch = seg.match(/(\d+(?:\.\d+)?)\s*(?:tbsp|tablespoon|tablespoons)\b/);
@@ -2293,7 +2777,6 @@
           else if (gramMatch) factor = parseFloat(gramMatch[1]) / 32;
           else if (countMatch) factor = parseFloat(countMatch[1]);
         } else {
-          // piece or cup
           if (countMatch) factor = parseFloat(countMatch[1]);
           else if (gramMatch) factor = parseFloat(gramMatch[1]) / 60;
         }
@@ -2335,24 +2818,20 @@
       renderMeals();
       renderSummaryAndRecovery();
       if (!silent) {
-        showToast(`Calculated ${parsed.cal} calories and ${parsed.pro}g protein.`);
+        showToast(`Calculated ${parsed.cal} Calories and ${parsed.pro} Grams Protein.`);
       }
       return true;
     }
 
     function calculateAllMeals() {
       const day = getDayData(appState.selectedDate);
-      if (!day.meals.length) {
-        showToast('Add at least one meal row first.');
-        return;
-      }
       let updated = 0;
       day.meals.forEach((m) => {
         if (m.description && calculateRow(m.id, true)) updated++;
       });
       renderMeals();
       renderSummaryAndRecovery();
-      showToast(updated > 0 ? `Calculated ${updated} meal row(s).` : 'No matching food text found to calculate.');
+      showToast(updated > 0 ? `Calculated ${updated} meal row(s).` : 'Type food descriptions first to calculate.');
     }
 
     /* =====================================================================
@@ -2517,9 +2996,7 @@
           body: JSON.stringify(payload)
         });
 
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const result = await response.json();
         const jsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
@@ -2563,9 +3040,9 @@
       if (!data) return;
       const mult = Math.max(0.1, parseFloat(document.getElementById('photoServingsInput').value) || 1);
       document.getElementById('photoCalcCal').textContent = `${roundNum(data.calories * mult, 0)} Calories`;
-      document.getElementById('photoCalcPro').textContent = `${roundNum(data.proteinGrams * mult, 1)} g`;
-      document.getElementById('photoCalcCarb').textContent = `${roundNum(data.carbsGrams * mult, 1)} g`;
-      document.getElementById('photoCalcFat').textContent = `${roundNum(data.fatGrams * mult, 1)} g`;
+      document.getElementById('photoCalcPro').textContent = `${roundNum(data.proteinGrams * mult, 1)} Grams`;
+      document.getElementById('photoCalcCarb').textContent = `${roundNum(data.carbsGrams * mult, 1)} Grams`;
+      document.getElementById('photoCalcFat').textContent = `${roundNum(data.fatGrams * mult, 1)} Grams`;
     }
 
     function savePhotoOnlyToRow() {
@@ -2576,7 +3053,7 @@
         if (row) row.photoDataUrl = appState.pendingPhotoDataUrl;
       } else {
         addMealRow({
-          category: 'Lunch',
+          category: 'Evening Snack',
           description: 'Meal from attached photo',
           photoDataUrl: appState.pendingPhotoDataUrl
         });
@@ -2613,7 +3090,7 @@
         }
       } else {
         addMealRow({
-          category: 'Lunch',
+          category: 'Evening Snack',
           description: labelText,
           cal,
           pro,
@@ -2659,12 +3136,14 @@
       let totalPhotos = 0;
       Object.values(appState.history).forEach((d) => {
         if (Array.isArray(d.meals)) {
-          totalMeals += d.meals.length;
-          d.meals.forEach((m) => { if (m.photoDataUrl) totalPhotos++; });
+          d.meals.forEach((m) => {
+            if (m.description || Number(m.cal) > 0 || m.photoDataUrl) totalMeals++;
+            if (m.photoDataUrl) totalPhotos++;
+          });
         }
       });
       document.getElementById('backupStatsText').textContent =
-        `Saved locally on this device: ${totalDays} logged day(s), ${totalMeals} meal entry(s), and ${totalPhotos} attached photo(s).`;
+        `Saved locally on this device: ${totalDays} logged day(s), ${totalMeals} filled meal entry(s), and ${totalPhotos} attached photo(s).`;
       openModal('backupModal');
     }
 
@@ -2697,6 +3176,7 @@
           const parsed = JSON.parse(reader.result);
           if (!parsed || typeof parsed !== 'object') throw new Error('Invalid format');
           if (parsed.profile) {
+            if (!Array.isArray(parsed.profile.allergies)) parsed.profile.allergies = [];
             appState.profile = parsed.profile;
             saveProfileToStorage();
           }
@@ -2780,7 +3260,7 @@
       } else if (value < minVal) {
         bar.classList.add('warn');
         status.classList.add('warn');
-        status.textContent = `${roundNum(minVal - value, unit === '' ? 0 : 1)}${unit} to minimum`;
+        status.textContent = `${roundNum(minVal - value, unit === ' Calories' ? 0 : 1)}${unit} to minimum`;
       } else if (value <= maxVal) {
         bar.classList.add('good');
         status.classList.add('good');
@@ -2788,13 +3268,14 @@
       } else {
         bar.classList.add('danger');
         status.classList.add('danger');
-        status.textContent = `${roundNum(value - maxVal, unit === '' ? 0 : 1)}${unit} above maximum`;
+        status.textContent = `${roundNum(value - maxVal, unit === ' Calories' ? 0 : 1)}${unit} above maximum`;
       }
     }
 
     function renderBrandSubtitle() {
       const el = document.getElementById('brandSubtitle');
       const goalLabels = {
+        v_taper: 'V-Shaped Tapered Six-Pack Physique',
         fat_loss: 'Fat Loss',
         recomp: 'Body Recomposition',
         maintain: 'Weight Maintenance',
@@ -2803,7 +3284,7 @@
       if (appState.profile) {
         const gLabel = goalLabels[appState.profile.goal] || 'Daily Tracker';
         const prefix = appState.profile.name ? `${appState.profile.name} · ` : '';
-        el.textContent = `${prefix}${gLabel} · BMR ${appState.profile.bmr} · Maintenance ${appState.profile.tdee}`;
+        el.textContent = `${prefix}${gLabel} · BMR ${appState.profile.bmr} · Rest-Day Maintenance ${appState.profile.tdee}`;
       } else {
         el.textContent = 'Offline Nutrition, Hydration, and Training Log';
       }
@@ -2811,23 +3292,56 @@
 
     function renderQuickChips() {
       const diet = appState.profile?.diet || 'all';
-      const list = QUICK_STAPLES_BY_DIET[diet] || QUICK_STAPLES_BY_DIET.all;
+      const allergies = Array.isArray(appState.profile?.allergies) ? appState.profile.allergies : [];
+      const allergySet = new Set(allergies);
+
       const dietNames = {
         all: 'Standard Staples',
         indian_kerala: 'Indian and Kerala Gym Staples',
         veg: 'Vegetarian Staples',
         vegan: 'Vegan Staples'
       };
+
       document.getElementById('quickChipsSubtitle').textContent =
-        `One-tap additions (${dietNames[diet] || 'Standard Staples'}). Change food preference anytime in Profile and Goals.`;
+        `One-tap additions (${dietNames[diet] || 'Standard Staples'}). Filtered automatically by your allergies and dietary restrictions.`;
+
+      // Render active allergy badges
+      const badgeWrap = document.getElementById('activeAllergyBadges');
+      badgeWrap.innerHTML = '';
+      if (allergies.length > 0) {
+        badgeWrap.style.display = 'flex';
+        allergies.forEach((code) => {
+          const span = document.createElement('span');
+          span.className = 'badge-pill';
+          span.textContent = `Excluded: ${ALLERGY_LABELS[code] || code}`;
+          badgeWrap.appendChild(span);
+        });
+      } else {
+        badgeWrap.style.display = 'none';
+      }
+
+      // Filter staples by diet AND allergies
+      const filtered = QUICK_STAPLES_CATALOG.filter((item) => {
+        const dietMatch = item.diets.includes(diet);
+        const allergenConflict = item.allergens.some((a) => allergySet.has(a));
+        return dietMatch && !allergenConflict;
+      });
 
       const container = document.getElementById('quickChipsContainer');
       container.innerHTML = '';
-      list.forEach((item) => {
+      if (!filtered.length) {
+        const note = document.createElement('div');
+        note.className = 'section-sub';
+        note.textContent = 'No quick-add presets match all active restrictions. You can log any custom meal directly below.';
+        container.appendChild(note);
+        return;
+      }
+
+      filtered.slice(0, 10).forEach((item) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'chip';
-        btn.innerHTML = `<span>${escapeHtml(item.label)}</span><span class="chip-meta">${item.cal} cal · ${item.pro}g protein</span>`;
+        btn.innerHTML = `<span>${escapeHtml(item.label)}</span><span class="chip-meta">${item.cal} Calories · ${item.pro} Grams Protein</span>`;
         btn.addEventListener('click', () => addQuickStaple(item));
         container.appendChild(btn);
       });
@@ -2837,14 +3351,6 @@
       const day = getDayData(appState.selectedDate);
       const container = document.getElementById('mealsList');
       container.innerHTML = '';
-
-      if (!day.meals.length) {
-        const empty = document.createElement('div');
-        empty.className = 'meal-empty';
-        empty.textContent = 'No meals logged for this date yet. Tap a Quick-Add Staple above, click "Add Meal Row", or attach a meal or packet label photo.';
-        container.appendChild(empty);
-        return;
-      }
 
       day.meals.forEach((row) => {
         const rowEl = document.createElement('div');
@@ -2870,7 +3376,7 @@
             <select class="select-input" aria-label="Meal category" onchange="updateMealField('${row.id}', 'category', this.value)">
               ${categoryOptions}
             </select>
-            <input type="text" class="text-input" aria-label="Meal description" placeholder="Describe meal and quantities (for example, 150g chicken breast, 200g rice)" value="${escapeHtml(row.description)}" oninput="updateMealField('${row.id}', 'description', this.value)" />
+            <input type="text" class="text-input" aria-label="Meal description" placeholder="Describe foods and quantities (for example, 150g chicken breast, 200g cooked rice)" value="${escapeHtml(row.description)}" oninput="updateMealField('${row.id}', 'description', this.value)" />
             <div class="meal-row-actions">
               <button type="button" class="btn btn-sm" onclick="calculateRow('${row.id}')">Calculate</button>
               <button type="button" class="btn btn-sm" onclick="openPhotoModalForRow('${row.id}')">${row.photoDataUrl ? 'Replace Photo' : 'Add Photo'}</button>
@@ -2884,19 +3390,23 @@
               <input type="number" class="number-input" min="0" step="1" value="${row.cal}" oninput="updateMealField('${row.id}', 'cal', this.value)" />
             </div>
             <div class="macro-field">
-              <label>Protein (grams)</label>
+              <label>Protein (Grams)</label>
               <input type="number" class="number-input" min="0" step="0.5" value="${row.pro}" oninput="updateMealField('${row.id}', 'pro', this.value)" />
             </div>
             <div class="macro-field">
-              <label>Carbohydrates (grams)</label>
+              <label>Carbohydrates (Grams)</label>
               <input type="number" class="number-input" min="0" step="0.5" value="${row.carb}" oninput="updateMealField('${row.id}', 'carb', this.value)" />
             </div>
             <div class="macro-field">
-              <label>Fat (grams)</label>
+              <label>Fat (Grams)</label>
               <input type="number" class="number-input" min="0" step="0.5" value="${row.fat}" oninput="updateMealField('${row.id}', 'fat', this.value)" />
             </div>
           </div>
           ${photoHtml}
+          <div class="meal-row-footer">
+            <span class="section-sub" style="margin:0;">Need a snack between meals or after dinner?</span>
+            <button type="button" class="btn btn-sm" onclick="addMealRow(null, '${row.id}')">Insert Meal Below</button>
+          </div>
         `;
         container.appendChild(rowEl);
       });
@@ -2910,28 +3420,82 @@
       document.getElementById('workoutNotes').value = day.workout.notes || '';
     }
 
+    function renderTrainingBlueprint(forcedGoal = null) {
+      const goalKey = forcedGoal || appState.profile?.goal || 'v_taper';
+      const bp = TRAINING_BLUEPRINTS[goalKey] || TRAINING_BLUEPRINTS.v_taper;
+      const selectEl = document.getElementById('blueprintGoalSelect');
+      if (selectEl && selectEl.value !== goalKey) selectEl.value = goalKey;
+
+      document.getElementById('blueprintSubtitle').textContent = bp.summary;
+
+      const exList = bp.exercises.map((item) => `<li>${item}</li>`).join('');
+      const volList = bp.volume.map((item) => `<li>${item}</li>`).join('');
+      const recList = bp.recovery.map((item) => `<li>${item}</li>`).join('');
+
+      document.getElementById('blueprintContent').innerHTML = `
+        <div class="blueprint-box" style="margin-bottom: 10px;">
+          <h4>Focus Exercises, Sets, Repetitions, and Rest Intervals</h4>
+          <ul class="blueprint-list">${exList}</ul>
+        </div>
+        <div class="blueprint-grid" style="margin-bottom: 0;">
+          <div class="blueprint-box">
+            <h4>Optimum Weekly Volume, Frequency, and Intensity</h4>
+            <ul class="blueprint-list">${volList}</ul>
+          </div>
+          <div class="blueprint-box">
+            <h4>Recovery, Sleep, and Evidence-Based Reality</h4>
+            <ul class="blueprint-list">${recList}</ul>
+          </div>
+        </div>
+      `;
+    }
+
     function renderSummaryAndRecovery() {
       const day = getDayData(appState.selectedDate);
       const totals = computeTotals(day);
       const t = appState.targets;
 
-      // Dashboard numbers
-      document.getElementById('valCal').textContent = `${totals.cal}`;
-      document.getElementById('valPro').textContent = `${totals.pro} g`;
-      document.getElementById('valCarb').textContent = `${totals.carb} g`;
-      document.getElementById('valFat').textContent = `${totals.fat} g`;
-      document.getElementById('valWater').textContent = `${totals.waterLiters.toFixed(2)} L`;
+      const baseCalMin = t.calMin || 0;
+      const baseCalMax = t.calMax || 0;
+      const adjCalMin = baseCalMin + totals.burnt;
+      const adjCalMax = baseCalMax + totals.burnt;
+      const halfBurn = Math.round(totals.burnt * 0.5);
+      const consCalMin = baseCalMin + halfBurn;
+      const consCalMax = baseCalMax + halfBurn;
 
-      document.getElementById('targetCal').textContent = t.calMax > 0 ? `Target: ${t.calMin}–${t.calMax} Calories` : 'Target not set';
-      document.getElementById('targetPro').textContent = t.proMax > 0 ? `Target: ${t.proMin}–${t.proMax} g` : 'Target not set';
-      document.getElementById('targetCarb').textContent = t.carbMax > 0 ? `Target: ${t.carbMin}–${t.carbMax} g` : 'Target not set';
-      document.getElementById('targetFat').textContent = t.fatMax > 0 ? `Target: ${t.fatMin}–${t.fatMax} g` : 'Target not set';
+      const activeCalMin = appState.calorieViewMode === 'workout' ? adjCalMin : baseCalMin;
+      const activeCalMax = appState.calorieViewMode === 'workout' ? adjCalMax : baseCalMax;
+
+      // Dashboard numbers
+      document.getElementById('valCal').textContent = `${totals.cal} Calories`;
+      document.getElementById('valPro').textContent = `${totals.pro} Grams`;
+      document.getElementById('valCarb').textContent = `${totals.carb} Grams`;
+      document.getElementById('valFat').textContent = `${totals.fat} Grams`;
+      document.getElementById('valWater').textContent = `${totals.waterLiters.toFixed(2)} Liters`;
+
+      if (baseCalMax > 0) {
+        document.getElementById('targetCal').textContent = `Without Workout: ${baseCalMin}–${baseCalMax} Calories`;
+        document.getElementById('targetCalAlt').textContent = totals.burnt > 0
+          ? `Workout-Adjusted (+${totals.burnt}): ${adjCalMin}–${adjCalMax} Calories`
+          : `Workout-Adjusted: Log gym burn below`;
+      } else {
+        document.getElementById('targetCal').textContent = 'Target not set';
+        document.getElementById('targetCalAlt').textContent = '';
+      }
+
+      document.getElementById('targetPro').textContent = t.proMax > 0 ? `Target: ${t.proMin}–${t.proMax} Grams` : 'Target not set';
+      document.getElementById('targetCarb').textContent = t.carbMax > 0 ? `Target: ${t.carbMin}–${t.carbMax} Grams` : 'Target not set';
+      document.getElementById('targetFat').textContent = t.fatMax > 0 ? `Target: ${t.fatMin}–${t.fatMax} Grams` : 'Target not set';
       document.getElementById('targetWater').textContent = t.waterLiters > 0 ? `Target: ${t.waterLiters.toFixed(1)} Liters` : 'Target not set';
 
-      applyRangeMetric(totals.cal, t.calMin, t.calMax, '', 'barCal', 'statusCal');
-      applyRangeMetric(totals.pro, t.proMin, t.proMax, ' g', 'barPro', 'statusPro');
-      applyRangeMetric(totals.carb, t.carbMin, t.carbMax, ' g', 'barCarb', 'statusCarb');
-      applyRangeMetric(totals.fat, t.fatMin, t.fatMax, ' g', 'barFat', 'statusFat');
+      applyRangeMetric(totals.cal, activeCalMin, activeCalMax, ' Calories', 'barCal', 'statusCal');
+      applyRangeMetric(totals.pro, t.proMin, t.proMax, ' Grams', 'barPro', 'statusPro');
+      applyRangeMetric(totals.carb, t.carbMin, t.carbMax, ' Grams', 'barCarb', 'statusCarb');
+      applyRangeMetric(totals.fat, t.fatMin, t.fatMax, ' Grams', 'barFat', 'statusFat');
+
+      document.getElementById('calorieModeNote').textContent = appState.calorieViewMode === 'workout'
+        ? `Dashboard Calorie Bar: Showing Workout-Adjusted Target (Baseline + ${totals.burnt} Calories Burnt)`
+        : 'Dashboard Calorie Bar: Showing Without-Workout Baseline Target (Rest Day)';
 
       // Hydration bar
       const waterBar = document.getElementById('barWater');
@@ -2943,34 +3507,40 @@
         waterStatus.className = totals.waterLiters >= t.waterLiters ? 'metric-status good' : 'metric-status water';
         waterStatus.textContent = totals.waterLiters >= t.waterLiters
           ? 'Hydration target met'
-          : `${roundNum(t.waterLiters - totals.waterLiters, 2)} L remaining`;
+          : `${roundNum(t.waterLiters - totals.waterLiters, 2)} Liters remaining`;
       } else {
         waterBar.style.width = '0%';
         waterStatus.textContent = 'Set hydration target';
       }
 
-      // Energy Balance stats
+      // Energy Balance Cards (Both Without-Workout & Workout-Adjusted Clearly Shown)
       const netCal = totals.cal - totals.burnt;
       document.getElementById('energyIntake').textContent = `${totals.cal} Calories`;
       document.getElementById('energyBurnt').textContent = `${totals.burnt} Calories`;
       document.getElementById('energyNet').textContent = `${netCal} Calories`;
-      document.getElementById('energyAllowance').textContent = t.calMax > 0
-        ? `${t.calMin + totals.burnt}–${t.calMax + totals.burnt} Calories`
+      document.getElementById('energyBaseTarget').textContent = baseCalMax > 0
+        ? `${baseCalMin}–${baseCalMax} Calories`
+        : 'Set targets first';
+      document.getElementById('energyWorkoutTarget').textContent = baseCalMax > 0
+        ? `${adjCalMin}–${adjCalMax} Calories`
+        : 'Set targets first';
+      document.getElementById('energyConservativeTarget').textContent = baseCalMax > 0
+        ? `${consCalMin}–${consCalMax} Calories`
         : 'Set targets first';
 
-      // Recovery Readiness — strictly factual from logged values
+      // Recovery Readiness — Strictly Factual From Logged Values
       const recProTitle = document.getElementById('recProteinTitle');
       const recProDesc = document.getElementById('recProteinDesc');
       if (t.proMin <= 0) {
         recProTitle.textContent = 'Target Not Configured';
-        recProDesc.textContent = 'Complete Profile and Goals to set your daily protein floor.';
+        recProDesc.textContent = 'Complete Profile and Goals to set your daily protein minimum.';
       } else if (totals.pro >= t.proMin) {
         recProTitle.textContent = 'On Target';
-        recProDesc.textContent = `Logged ${totals.pro}g of protein, meeting your ${t.proMin}g daily minimum for muscle repair.`;
+        recProDesc.textContent = `Logged ${totals.pro} grams of protein, meeting your ${t.proMin} gram daily minimum for muscle repair.`;
       } else {
         const pct = Math.round((totals.pro / t.proMin) * 100);
-        recProTitle.textContent = `${pct}% of Daily Minimum`;
-        recProDesc.textContent = `${roundNum(t.proMin - totals.pro, 1)}g remaining to reach your ${t.proMin}g minimum target.`;
+        recProTitle.textContent = `${pct} Percent of Daily Minimum`;
+        recProDesc.textContent = `${roundNum(t.proMin - totals.pro, 1)} grams remaining to reach your ${t.proMin} gram minimum target.`;
       }
 
       const recWatTitle = document.getElementById('recWaterTitle');
@@ -2983,7 +3553,7 @@
         recWatDesc.textContent = `Logged ${totals.waterLiters.toFixed(2)} Liters against your ${t.waterLiters.toFixed(1)} Liter goal.`;
       } else {
         const pct = Math.round((totals.waterLiters / t.waterLiters) * 100);
-        recWatTitle.textContent = `${pct}% of Daily Target`;
+        recWatTitle.textContent = `${pct} Percent of Daily Target`;
         recWatDesc.textContent = `${roundNum(t.waterLiters - totals.waterLiters, 2)} Liters remaining to reach ${t.waterLiters.toFixed(1)} Liters.`;
       }
 
@@ -2998,9 +3568,14 @@
         recMusDesc.textContent = yesterdaySplit
           ? `Yesterday logged: ${yesterdaySplit}. Rest supports recovery before repeating that muscle group.`
           : 'No structured gym session logged for today.';
-      } else if (yesterdaySplit && yesterdaySplit === todaySplit && todaySplit !== 'Cardio and Conditioning' && todaySplit !== 'Core and Mobility') {
+      } else if (
+        yesterdaySplit &&
+        yesterdaySplit === todaySplit &&
+        todaySplit !== 'Cardio and Walking' &&
+        todaySplit !== 'Core, Abdominals, and Conditioning'
+      ) {
         recMusTitle.textContent = 'Back-to-Back Same Split';
-        recMusDesc.textContent = `Both yesterday and today list "${todaySplit}". Most strength programs allow 48 hours between heavy sessions for the same muscle group.`;
+        recMusDesc.textContent = `Both yesterday and today list "${todaySplit}". Most strength programs allow 48 to 72 hours between heavy sessions for the same muscle group.`;
       } else if (yesterdaySplit) {
         recMusTitle.textContent = 'Different Split From Yesterday';
         recMusDesc.textContent = `Yesterday: ${yesterdaySplit}. Today: ${todaySplit}.`;
@@ -3017,6 +3592,7 @@
       renderQuickChips();
       renderMeals();
       renderWorkoutFields();
+      renderTrainingBlueprint(appState.profile?.goal || 'v_taper');
       renderSummaryAndRecovery();
     }
 
@@ -3041,9 +3617,7 @@
 
     function registerServiceWorker() {
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {
-          // Silently ignore in sandboxed preview environments where sw.js is not present
-        });
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
     }
 
@@ -3055,7 +3629,6 @@
       renderAll();
       registerServiceWorker();
 
-      // Open the blank Welcome Registration screen automatically on first launch
       const hasTargets = appState.targets && appState.targets.calMax > 0;
       const hasProfile = Boolean(appState.profile);
       if (!hasProfile && !hasTargets) {
