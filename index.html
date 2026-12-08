@@ -172,6 +172,11 @@
       transform: scale(0.98);
     }
 
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
     .btn-primary {
       background: var(--primary);
       color: var(--primary-text);
@@ -590,10 +595,27 @@
 
     @media (min-width: 820px) {
       .meal-row {
-        grid-template-columns: 135px 1fr 296px 158px;
+        grid-template-columns: 135px 1fr 296px 248px;
         align-items: center;
         padding: 10px 12px;
       }
+    }
+
+    .meal-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .row-photo-thumb {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .food-input {
@@ -601,24 +623,20 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       padding: 8px 11px;
       font-size: 0.85rem;
       font-family: inherit;
       min-height: 38px;
     }
 
-    .food-input::placeholder,
-    .macro-input::placeholder {
+    .food-input::placeholder {
       color: var(--text-muted);
-      opacity: 0.6;
     }
 
-    .food-input:focus,
-    .macro-input:focus {
+    .food-input:focus {
       outline: none;
       border-color: var(--border-strong);
-      background: var(--bg);
     }
 
     .macro-inputs-grid {
@@ -630,15 +648,14 @@
     .macro-field {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .macro-field label {
-      font-size: 0.63rem;
+      font-size: 0.65rem;
       font-weight: 500;
       color: var(--text-muted);
       text-align: center;
-      white-space: nowrap;
     }
 
     .macro-input {
@@ -646,13 +663,18 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 6px 4px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 500;
       text-align: center;
       font-family: inherit;
-      min-height: 36px;
+      min-height: 34px;
+    }
+
+    .macro-input:focus {
+      outline: none;
+      border-color: var(--border-strong);
     }
 
     .macro-input.pro-in {
@@ -661,48 +683,46 @@
 
     .row-actions {
       display: flex;
-      align-items: center;
-      justify-content: flex-end;
       gap: 6px;
+      justify-content: flex-end;
     }
 
-    /* Sticky Bottom Bar */
+    .row-actions .btn {
+      flex: 1;
+    }
+
+    @media (min-width: 820px) {
+      .row-actions .btn {
+        flex: initial;
+      }
+    }
+
+    /* Sticky Bottom Action Bar */
     .bottom-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(0, 0, 0, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: var(--bg);
       border-top: 1px solid var(--border);
       padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-      display: flex;
-      align-items: center;
-      justify-content: center;
       z-index: 40;
     }
 
-    [data-theme="light"] .bottom-bar {
-      background: rgba(255, 255, 255, 0.92);
-    }
-
     .bottom-bar-inner {
-      width: 100%;
       max-width: 980px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    /* Modals */
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -720,21 +740,36 @@
       border-radius: 16px;
       width: 100%;
       max-width: 440px;
-      padding: 22px;
+      padding: 20px;
       max-height: 88vh;
       overflow-y: auto;
     }
 
     .modal h3 {
       margin: 0 0 6px;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 600;
     }
 
     .modal p {
       margin: 0 0 16px;
-      font-size: 0.83rem;
+      font-size: 0.81rem;
       color: var(--text-muted);
+    }
+
+    .targets-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .target-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.81rem;
+      font-weight: 500;
     }
 
     .modal-actions {
@@ -744,50 +779,23 @@
       margin-top: 18px;
     }
 
-    .target-form-row {
-      display: grid;
-      grid-template-columns: 1fr 84px 84px;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 0.82rem;
-      font-weight: 500;
-    }
-
-    .install-step {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
-      font-size: 0.81rem;
-      color: var(--text-muted);
-    }
-
-    .install-step strong {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    /* Toast */
+    /* Toast Notification */
     .toast {
       position: fixed;
-      top: calc(16px + env(safe-area-inset-top));
+      bottom: calc(74px + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(-16px);
+      transform: translateX(-50%) translateY(10px);
       background: var(--surface-2);
-      color: var(--text);
       border: 1px solid var(--border-strong);
-      padding: 9px 16px;
+      color: var(--text);
+      padding: 8px 16px;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 500;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 80;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 70;
       white-space: nowrap;
     }
 
@@ -796,13 +804,88 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Photo Scanner & Label Viewer Styles */
+    .photo-dropzone {
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .photo-preview-frame {
+      width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+      background: #000000;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 12px;
+    }
+
+    .photo-analysis-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .photo-macros-summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .photo-macro-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .photo-macro-pill span {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .photo-macro-pill strong {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .multiplier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+
+    .optional-key-details {
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .optional-key-details summary {
+      cursor: pointer;
+      user-select: none;
+    }
+
     input[type="number"]::-webkit-inner-spin-button,
     input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
       margin: 0;
-    }
-    input[type="number"] {
-      -moz-appearance: textfield;
     }
   </style>
 </head>
@@ -811,53 +894,45 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast"></div>
 
-  <!-- Reset Day Modal -->
-  <div id="resetModal" class="modal-backdrop">
-    <div class="modal">
-      <h3>Reset This Day</h3>
-      <p>This clears all meals, workout details, and sets water to 0 liters for the selected date. Other saved days in your history remain untouched.</p>
-      <div class="modal-actions">
-        <button class="btn" onclick="closeModal('resetModal')">Cancel</button>
-        <button class="btn btn-danger" onclick="confirmResetDay()">Reset Day</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Edit Targets Modal -->
+  <!-- Targets Modal -->
   <div id="targetsModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Edit Daily Targets</h3>
-      <p>Set your minimum and maximum daily targets. Changes save automatically on this device.</p>
-      <div class="target-form-row" style="color: var(--text-muted); font-size: 0.72rem;">
-        <span>Metric</span>
-        <span style="text-align:center;">Minimum</span>
-        <span style="text-align:center;">Maximum</span>
+      <h3>Daily Nutrition Targets</h3>
+      <p>Customize your daily calorie, macronutrient, and water goals. Saved locally on this device.</p>
+
+      <div class="targets-grid">
+        <div class="target-row" style="font-size:0.72rem; color:var(--text-muted);">
+          <span>Nutrient</span>
+          <span style="text-align:center;">Minimum</span>
+          <span style="text-align:center;">Maximum</span>
+        </div>
+        <div class="target-row">
+          <span>Calories</span>
+          <input type="number" id="tCalMin" class="macro-input" />
+          <input type="number" id="tCalMax" class="macro-input" />
+        </div>
+        <div class="target-row">
+          <span>Protein (g)</span>
+          <input type="number" id="tProMin" class="macro-input" />
+          <input type="number" id="tProMax" class="macro-input" />
+        </div>
+        <div class="target-row">
+          <span>Carbs (g)</span>
+          <input type="number" id="tCarbMin" class="macro-input" />
+          <input type="number" id="tCarbMax" class="macro-input" />
+        </div>
+        <div class="target-row">
+          <span>Fat (g)</span>
+          <input type="number" id="tFatMin" class="macro-input" />
+          <input type="number" id="tFatMax" class="macro-input" />
+        </div>
+        <div class="target-row">
+          <span>Water (Liters)</span>
+          <input type="number" step="0.1" id="tWatMin" class="macro-input" />
+          <input type="number" step="0.1" id="tWatMax" class="macro-input" />
+        </div>
       </div>
-      <div class="target-form-row">
-        <span>Calories</span>
-        <input id="tCalMin" type="number" class="macro-input" />
-        <input id="tCalMax" type="number" class="macro-input" />
-      </div>
-      <div class="target-form-row">
-        <span>Protein (g)</span>
-        <input id="tProMin" type="number" class="macro-input" />
-        <input id="tProMax" type="number" class="macro-input" />
-      </div>
-      <div class="target-form-row">
-        <span>Carbs (g)</span>
-        <input id="tCarbMin" type="number" class="macro-input" />
-        <input id="tCarbMax" type="number" class="macro-input" />
-      </div>
-      <div class="target-form-row">
-        <span>Fat (g)</span>
-        <input id="tFatMin" type="number" class="macro-input" />
-        <input id="tFatMax" type="number" class="macro-input" />
-      </div>
-      <div class="target-form-row">
-        <span>Water (L)</span>
-        <input id="tWatMin" type="number" step="0.1" class="macro-input" />
-        <input id="tWatMax" type="number" step="0.1" class="macro-input" />
-      </div>
+
       <div class="modal-actions">
         <button class="btn" onclick="closeModal('targetsModal')">Cancel</button>
         <button class="btn btn-primary" onclick="saveTargetsFromModal()">Save Targets</button>
@@ -865,31 +940,128 @@
     </div>
   </div>
 
-  <!-- Install App Modal -->
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Reset Selected Day</h3>
+      <p>Clear all logged meals, workouts, and water intake for the currently selected date?</p>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal('resetModal')">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmResetDay()">Reset Day</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install App Guide Modal -->
   <div id="installModal" class="modal-backdrop">
     <div class="modal">
-      <h3>Install as an Offline App</h3>
-      <p>Once hosted over HTTPS (for example via GitHub Pages), install this tracker onto your home screen or desktop for full offline access.</p>
+      <h3>Install Offline Web App</h3>
+      <p>Add this tracker to your home screen or desktop so it opens full-screen and works without an internet connection.</p>
 
-      <div id="nativeInstallWrap" style="display:none; margin-bottom:12px;">
+      <div id="nativeInstallWrap" style="display:none; margin-bottom:14px;">
         <button id="nativeInstallBtn" class="btn btn-primary" style="width:100%;">Install App Now</button>
       </div>
 
-      <div class="install-step">
-        <strong>iPhone and iPad (Safari)</strong>
-        Open your link in Safari, tap the Share button, and select Add to Home Screen.
-      </div>
-      <div class="install-step">
-        <strong>Android (Google Chrome)</strong>
-        Open your link in Chrome, tap the three-dot menu in the top-right corner, and select Install App or Add to Home Screen.
-      </div>
-      <div class="install-step">
-        <strong>Windows (Chrome or Edge)</strong>
-        Click the Install App icon on the right side of the browser address bar.
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:0.8rem;">
+        <div style="background:var(--surface-2); padding:11px; border-radius:10px; border:1px solid var(--border);">
+          <strong>iPhone and iPad (Safari)</strong><br />
+          <span style="color:var(--text-muted);">Tap the <strong>Share</strong> button, scroll down, and tap <strong>Add to Home Screen</strong>.</span>
+        </div>
+        <div style="background:var(--surface-2); padding:11px; border-radius:10px; border:1px solid var(--border);">
+          <strong>Android Phone and Tablet (Chrome)</strong><br />
+          <span style="color:var(--text-muted);">Tap the <strong>Menu (three dots)</strong> in the top-right corner and select <strong>Install app</strong> or <strong>Add to Home screen</strong>.</span>
+        </div>
+        <div style="background:var(--surface-2); padding:11px; border-radius:10px; border:1px solid var(--border);">
+          <strong>Windows Laptop or Desktop (Chrome or Edge)</strong><br />
+          <span style="color:var(--text-muted);">Click the <strong>Install</strong> icon on the right side of the browser address bar.</span>
+        </div>
       </div>
 
       <div class="modal-actions">
         <button class="btn btn-primary" onclick="closeModal('installModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo and Nutrition Label Scanner Modal -->
+  <div id="photoModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 500px;">
+      <h3>Meal and Nutrition Label Photo</h3>
+      <p>Attach a photo of your meal or the nutrition label on the back of a packet for clear reference and automatic macro extraction.</p>
+
+      <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="handlePhotoSelected(event)" />
+
+      <div class="photo-dropzone">
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="document.getElementById('photoFileInput').click()">
+          Take Photo or Choose Image
+        </button>
+        <div style="font-size:0.73rem; color:var(--text-muted); margin-top:8px;">
+          Supports camera capture or gallery images. Saved locally on your device.
+        </div>
+      </div>
+
+      <div id="photoPreviewSection" style="display:none;">
+        <img id="photoPreviewImg" class="photo-preview-frame" alt="Meal or nutrition label preview" />
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="analyzePhotoBtn" class="btn btn-accent" style="flex:1;" onclick="analyzeCurrentPhoto()">
+            Analyze Photo and Label
+          </button>
+          <button type="button" class="btn" onclick="savePhotoOnlyToRow()">
+            Save Photo Only
+          </button>
+          <button type="button" id="removePhotoModalBtn" class="btn btn-danger" onclick="removePhotoFromRow()">
+            Remove Photo
+          </button>
+        </div>
+
+        <div id="photoStatusMsg" style="font-size:0.77rem; color:var(--text-muted); margin-top:10px; display:none;"></div>
+
+        <div id="photoAnalysisResult" class="photo-analysis-box" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+            <div>
+              <div id="detectedFoodTitle" style="font-size:0.88rem; font-weight:600;"></div>
+              <div id="detectedServingSub" style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;"></div>
+            </div>
+            <span id="detectedTypeBadge" style="font-size:0.68rem; padding:2px 8px; border-radius:999px; border:1px solid var(--border-strong); background:var(--surface);"></span>
+          </div>
+
+          <div class="multiplier-bar">
+            <label for="servingMultiplierInput" style="color:var(--text-muted);">Servings Consumed:</label>
+            <div style="display:flex; align-items:center; gap:5px;">
+              <button type="button" class="btn btn-sm" onclick="setServingMultiplier(0.5)">0.5</button>
+              <button type="button" class="btn btn-sm" onclick="setServingMultiplier(1)">1</button>
+              <button type="button" class="btn btn-sm" onclick="setServingMultiplier(1.5)">1.5</button>
+              <button type="button" class="btn btn-sm" onclick="setServingMultiplier(2)">2</button>
+              <input type="number" id="servingMultiplierInput" step="0.1" min="0.1" value="1" class="macro-input" style="width:62px; min-height:32px;" oninput="renderScaledAnalysis()" />
+            </div>
+          </div>
+
+          <div class="photo-macros-summary" id="scaledMacrosGrid"></div>
+
+          <div id="detectedNotesText" style="font-size:0.73rem; color:var(--text-muted); margin-top:8px;"></div>
+
+          <button type="button" class="btn btn-primary" style="width:100%; margin-top:12px;" onclick="applyAnalyzedPhotoToRow()">
+            Apply Values and Photo to Meal
+          </button>
+        </div>
+      </div>
+
+      <details class="optional-key-details">
+        <summary>Optional API Key for External Hosting (GitHub Pages)</summary>
+        <div style="margin-top:8px;">
+          <div style="margin-bottom:6px; line-height:1.4;">
+            Photo attachment and manual label viewing always work offline. If you host this app on GitHub Pages and want automatic AI label scanning outside this editor, you can optionally save a Google AI Studio Gemini API key locally on this device.
+          </div>
+          <div style="display:flex; gap:6px;">
+            <input type="password" id="optionalGeminiKeyInput" class="food-input" style="min-height:34px; font-size:0.78rem;" placeholder="Optional Gemini API key" />
+            <button type="button" class="btn btn-sm" onclick="saveOptionalGeminiKey()">Save Key</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeModal('photoModal')">Close</button>
       </div>
     </div>
   </div>
@@ -1031,6 +1203,7 @@
           <p class="card-sub">Type your meal in plain English (for example: "200g air fried chicken breast" or "2 chapathi and kurma") and select Calculate</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-sm" onclick="openPhotoModalForNewMeal()">Add Meal From Photo</button>
           <button class="btn btn-accent btn-sm" onclick="calculateAllRows()">Calculate Filled Meals</button>
           <button class="btn btn-sm" onclick="addMealRow('Extra')">Add Meal Row</button>
         </div>
@@ -1083,8 +1256,7 @@
     const STORAGE_HISTORY_KEY = 'macrotrack_pwa_history_v2';
     const STORAGE_TARGETS_KEY = 'macrotrack_pwa_targets_v2';
     const STORAGE_THEME_KEY   = 'macrotrack_pwa_theme_v3';
-
-    const MEAL_SLOTS = ['Breakfast', 'Lunch', 'Evening Snack', 'Dinner', 'Extra'];
+    const STORAGE_GEMINI_KEY  = 'macrotrack_optional_gemini_key_v1';
 
     const DEFAULT_TARGETS = {
       calories: { min: 1550, max: 1650 },
@@ -1094,17 +1266,18 @@
       water:    { min: 3.5,  max: 4.0  }
     };
 
+    const MEAL_SLOTS = ['Breakfast', 'Lunch', 'Evening Snack', 'Dinner', 'Extra'];
+
     const QUICK_STAPLES = [
-      { label: 'Pea Protein Shake', food: 'Nutrabay Pea Protein (1 scoop + 125ml toned milk)', calories: 210, protein: 29, carbs: 13, fat: 4.5 },
-      { label: '100g Chicken Breast', food: '100g Air-Fried Chicken Breast', calories: 165, protein: 31, carbs: 0, fat: 3.5 },
-      { label: '200g Chicken Breast', food: '200g Air-Fried Chicken Breast', calories: 330, protein: 62, carbs: 0, fat: 7 },
-      { label: '100g Paneer', food: '100g Air-Fried Paneer', calories: 280, protein: 18, carbs: 2, fat: 21 },
-      { label: '50g Soya Chunks', food: '50g Soya Chunks', calories: 170, protein: 26, carbs: 16, fat: 0.5 },
-      { label: '1 Bowl Payar', food: '1 Bowl Payar (Green Gram)', calories: 150, protein: 10, carbs: 24, fat: 1.5 },
-      { label: 'Muesli and Milk', food: 'Tata Soulfull Muesli and Milk', calories: 345, protein: 12.5, carbs: 50, fat: 10.5 },
-      { label: '100g Greek Yogurt', food: '100g Greek Yogurt', calories: 95, protein: 9, carbs: 5, fat: 4 },
-      { label: 'Milk Coffee', food: '1 Milk Coffee', calories: 95, protein: 3, carbs: 13, fat: 3.5 },
-      { label: 'Black Coffee', food: '1 Black Coffee', calories: 5, protein: 0, carbs: 1, fat: 0 }
+      { label: '1 Scoop Pea Protein + 125ml Toned Milk', food: '1 scoop Nutrabay pea protein + 125ml toned milk', calories: 210, protein: 29, carbs: 13, fat: 4.5 },
+      { label: '1 Scoop Pea Protein + Water',              food: '1 scoop Nutrabay pea protein in water',           calories: 135, protein: 25, carbs: 7,  fat: 0.7 },
+      { label: '200g Air-Fried Chicken Breast',            food: '200g air fried chicken breast',                   calories: 330, protein: 62, carbs: 0,  fat: 7.0 },
+      { label: '100g Chicken Breast',                      food: '100g chicken breast',                             calories: 165, protein: 31, carbs: 0,  fat: 3.5 },
+      { label: '100g Low-Fat Paneer',                      food: '100g low fat paneer',                             calories: 180, protein: 22, carbs: 3,  fat: 9.0 },
+      { label: '50g Soya Chunks (Dry Wt)',                 food: '50g soya chunks curry',                           calories: 175, protein: 26, carbs: 16, fat: 0.5 },
+      { label: '2 Idiyappam + Payar',                      food: '2 idiyappam + 1 bowl payar',                      calories: 300, protein: 13, carbs: 56, fat: 2.5 },
+      { label: '2 Chapathi + Kurma',                       food: '2 chapathi + 1 bowl kurma',                       calories: 480, protein: 13, carbs: 66, fat: 18.0 },
+      { label: '60g Muesli + 150ml Milk',                  food: '60g millet muesli + 150ml toned milk',            calories: 325, protein: 12, carbs: 48, fat: 9.3 }
     ];
 
     // =========================================================================
@@ -1280,6 +1453,7 @@
         localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history));
       } catch (err) {
         console.error('Failed to save history:', err);
+        showToast('Device storage limit reached — remove older photos if needed');
       }
     }
 
@@ -1291,10 +1465,10 @@
         workoutNotes: '',
         water: 0,
         meals: [
-          { id: uid(), slot: 'Breakfast',     food: '', calories: 0, protein: 0, carbs: 0, fat: 0 },
-          { id: uid(), slot: 'Lunch',         food: '', calories: 0, protein: 0, carbs: 0, fat: 0 },
-          { id: uid(), slot: 'Evening Snack', food: '', calories: 0, protein: 0, carbs: 0, fat: 0 },
-          { id: uid(), slot: 'Dinner',        food: '', calories: 0, protein: 0, carbs: 0, fat: 0 }
+          { id: uid(), slot: 'Breakfast',     food: '', calories: 0, protein: 0, carbs: 0, fat: 0, photo: '' },
+          { id: uid(), slot: 'Lunch',         food: '', calories: 0, protein: 0, carbs: 0, fat: 0, photo: '' },
+          { id: uid(), slot: 'Evening Snack', food: '', calories: 0, protein: 0, carbs: 0, fat: 0, photo: '' },
+          { id: uid(), slot: 'Dinner',        food: '', calories: 0, protein: 0, carbs: 0, fat: 0, photo: '' }
         ]
       };
     }
@@ -1721,9 +1895,9 @@
       const item = QUICK_STAPLES[idx];
       if (!item) return;
       const day = getDayData();
-      let targetRow = day.meals.find((m) => !m.food.trim() && (!m.calories || m.calories === 0));
+      let targetRow = day.meals.find((m) => !m.food.trim() && (!m.calories || m.calories === 0) && !m.photo);
       if (!targetRow) {
-        targetRow = { id: uid(), slot: 'Extra', food: '', calories: 0, protein: 0, carbs: 0, fat: 0 };
+        targetRow = { id: uid(), slot: 'Extra', food: '', calories: 0, protein: 0, carbs: 0, fat: 0, photo: '' };
         day.meals.push(targetRow);
       }
       targetRow.food     = item.food;
@@ -1754,20 +1928,29 @@
           (s) => `<option value="${s}" ${meal.slot === s ? 'selected' : ''}>${s}</option>`
         ).join('');
 
+        const hasPhoto = Boolean(meal.photo);
+        const thumbHtml = hasPhoto
+          ? `<img src="${meal.photo}" class="row-photo-thumb" alt="Attached meal photo" title="View or scan photo" onclick="openPhotoModal('${meal.id}')" />`
+          : '';
+        const photoBtnLabel = hasPhoto ? 'View Photo' : 'Add Photo';
+
         return `
           <div class="meal-row" data-id="${meal.id}">
             <select class="select-input" style="width:100%; min-height:38px;" onchange="updateMealSlot('${meal.id}', this.value)">
               ${slotOptions}
             </select>
 
-            <input
-              type="text"
-              class="food-input"
-              placeholder="Enter meal (for example: 2 chapathi and kurma)"
-              value="${escapeHtml(meal.food)}"
-              oninput="updateMealFood('${meal.id}', this.value)"
-              onkeydown="if(event.key==='Enter'){ event.preventDefault(); calculateRow('${meal.id}'); }"
-            />
+            <div class="meal-input-wrap">
+              ${thumbHtml}
+              <input
+                type="text"
+                class="food-input"
+                placeholder="Enter meal (for example: 2 chapathi and kurma)"
+                value="${escapeHtml(meal.food)}"
+                oninput="updateMealFood('${meal.id}', this.value)"
+                onkeydown="if(event.key==='Enter'){ event.preventDefault(); calculateRow('${meal.id}'); }"
+              />
+            </div>
 
             <div class="macro-inputs-grid">
               <div class="macro-field">
@@ -1797,6 +1980,7 @@
             </div>
 
             <div class="row-actions">
+              <button class="btn btn-sm" onclick="openPhotoModal('${meal.id}')">${photoBtnLabel}</button>
               <button class="btn btn-accent btn-sm" onclick="calculateRow('${meal.id}')">Calculate</button>
               <button class="btn btn-danger btn-sm" onclick="removeMealRow('${meal.id}')">Remove</button>
             </div>
@@ -1809,23 +1993,26 @@
 
     function addMealRow(slot = 'Extra') {
       const day = getDayData();
-      day.meals.push({
+      const newMeal = {
         id: uid(),
         slot,
         food: '',
         calories: 0,
         protein: 0,
         carbs: 0,
-        fat: 0
-      });
+        fat: 0,
+        photo: ''
+      };
+      day.meals.push(newMeal);
       saveHistory();
       renderMeals();
+      return newMeal;
     }
 
     function removeMealRow(id) {
       const day = getDayData();
       if (day.meals.length <= 1) {
-        day.meals[0] = { id: uid(), slot: 'Breakfast', food: '', calories: 0, protein: 0, carbs: 0, fat: 0 };
+        day.meals[0] = { id: uid(), slot: 'Breakfast', food: '', calories: 0, protein: 0, carbs: 0, fat: 0, photo: '' };
       } else {
         day.meals = day.meals.filter((m) => m.id !== id);
       }
@@ -1901,7 +2088,350 @@
     }
 
     // =========================================================================
-    // 8. BOOTSTRAP
+    // 8. PHOTO CAPTURE, COMPRESSION & GEMINI VISION LABEL SCANNER
+    // =========================================================================
+    let activePhotoMealId = null;
+    let activePhotoDataUrl = '';
+    let activePhotoAnalysis = null;
+
+    function openPhotoModalForNewMeal() {
+      const day = getDayData();
+      let targetRow = day.meals.find((m) => !m.food.trim() && (!m.calories || m.calories === 0) && !m.photo);
+      if (!targetRow) {
+        targetRow = addMealRow('Extra');
+      }
+      openPhotoModal(targetRow.id);
+    }
+
+    function openPhotoModal(mealId) {
+      activePhotoMealId = mealId;
+      activePhotoAnalysis = null;
+
+      const day = getDayData();
+      const meal = day.meals.find((m) => m.id === mealId);
+      activePhotoDataUrl = meal && meal.photo ? meal.photo : '';
+
+      const fileInput = document.getElementById('photoFileInput');
+      if (fileInput) fileInput.value = '';
+
+      const statusEl = document.getElementById('photoStatusMsg');
+      if (statusEl) {
+        statusEl.style.display = 'none';
+        statusEl.textContent = '';
+      }
+
+      const resultBox = document.getElementById('photoAnalysisResult');
+      if (resultBox) resultBox.style.display = 'none';
+
+      const keyInput = document.getElementById('optionalGeminiKeyInput');
+      if (keyInput) {
+        try {
+          keyInput.value = localStorage.getItem(STORAGE_GEMINI_KEY) || '';
+        } catch (e) {}
+      }
+
+      updatePhotoModalPreview();
+      openModal('photoModal');
+    }
+
+    function updatePhotoModalPreview() {
+      const section = document.getElementById('photoPreviewSection');
+      const img = document.getElementById('photoPreviewImg');
+      const removeBtn = document.getElementById('removePhotoModalBtn');
+      const day = getDayData();
+      const meal = day.meals.find((m) => m.id === activePhotoMealId);
+
+      if (activePhotoDataUrl) {
+        section.style.display = 'block';
+        img.src = activePhotoDataUrl;
+        if (removeBtn) removeBtn.style.display = meal && meal.photo ? 'inline-flex' : 'none';
+      } else {
+        section.style.display = 'none';
+        img.removeAttribute('src');
+      }
+    }
+
+    function saveOptionalGeminiKey() {
+      const val = (document.getElementById('optionalGeminiKeyInput')?.value || '').trim();
+      try {
+        if (val) {
+          localStorage.setItem(STORAGE_GEMINI_KEY, val);
+          showToast('Optional API key saved on this device');
+        } else {
+          localStorage.removeItem(STORAGE_GEMINI_KEY);
+          showToast('Optional API key cleared');
+        }
+      } catch (e) {}
+    }
+
+    function compressImageFile(file, maxDim = 960, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('Invalid image file'));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error('Could not read file'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoSelected(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      try {
+        activePhotoDataUrl = await compressImageFile(file, 960, 0.8);
+        activePhotoAnalysis = null;
+        document.getElementById('photoAnalysisResult').style.display = 'none';
+        const statusEl = document.getElementById('photoStatusMsg');
+        statusEl.style.display = 'block';
+        statusEl.textContent = 'Photo ready. Select Analyze Photo and Label to extract macros automatically, or Save Photo Only to enter values manually.';
+        updatePhotoModalPreview();
+      } catch (err) {
+        showToast('Could not load selected image');
+      }
+    }
+
+    function savePhotoOnlyToRow() {
+      if (!activePhotoMealId || !activePhotoDataUrl) return;
+      const day = getDayData();
+      const meal = day.meals.find((m) => m.id === activePhotoMealId);
+      if (meal) {
+        meal.photo = activePhotoDataUrl;
+        saveHistory();
+        renderMeals();
+        closeModal('photoModal');
+        showToast('Photo attached to meal row');
+      }
+    }
+
+    function removePhotoFromRow() {
+      if (!activePhotoMealId) return;
+      const day = getDayData();
+      const meal = day.meals.find((m) => m.id === activePhotoMealId);
+      if (meal) {
+        meal.photo = '';
+        saveHistory();
+        renderMeals();
+      }
+      activePhotoDataUrl = '';
+      activePhotoAnalysis = null;
+      closeModal('photoModal');
+      showToast('Photo removed');
+    }
+
+    async function fetchWithBackoff(url, options, maxRetries = 3) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        const response = await fetch(url, options);
+        if (response.ok) return response;
+        if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+          await new Promise((r) => setTimeout(r, delay));
+          delay *= 2;
+          continue;
+        }
+        throw new Error(`Request failed (${response.status})`);
+      }
+    }
+
+    async function analyzeCurrentPhoto() {
+      if (!activePhotoDataUrl) {
+        showToast('Select or capture a photo first');
+        return;
+      }
+
+      const btn = document.getElementById('analyzePhotoBtn');
+      const statusEl = document.getElementById('photoStatusMsg');
+      const resultBox = document.getElementById('photoAnalysisResult');
+
+      btn.disabled = true;
+      btn.textContent = 'Analyzing Photo...';
+      statusEl.style.display = 'block';
+      statusEl.textContent = 'Reading nutrition label or food items from your image...';
+      resultBox.style.display = 'none';
+
+      try {
+        const base64Data = activePhotoDataUrl.split(',')[1];
+        const apiKey = "";
+        let customKey = "";
+        try {
+          customKey = (localStorage.getItem(STORAGE_GEMINI_KEY) || "").trim();
+        } catch (e) {}
+        const effectiveKey = customKey || apiKey;
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${effectiveKey}`;
+
+        const prompt = [
+          "Analyze this image for a fitness and nutrition log.",
+          "1. If the image shows a printed Nutrition Facts or Nutritional Information label on a food packet, extract the exact product or item name (if visible), the serving size printed on the label (for example '100g' or '1 scoop (33g)'), and the exact Calories (kcal), Protein (g), Total Carbohydrates (g), and Total Fat (g) for that single serving.",
+          "2. If the image shows cooked food, a meal plate, or raw ingredients without a nutrition table, identify the food items, estimate a realistic serving description, and provide factual estimated Calories (kcal), Protein (g), Carbs (g), and Fat (g).",
+          "3. Do not guess numbers that are illegible; note any uncertainty clearly in the notes field."
+        ].join(" ");
+
+        const payload = {
+          contents: [
+            {
+              role: "user",
+              parts: [
+                { text: prompt },
+                {
+                  inlineData: {
+                    mimeType: "image/jpeg",
+                    data: base64Data
+                  }
+                }
+              ]
+            }
+          ],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                detectedType: { type: "STRING", description: "Either 'Nutrition Label' or 'Meal Photo'" },
+                foodName: { type: "STRING", description: "Clear name of the food or packaged product" },
+                servingDescription: { type: "STRING", description: "Serving size from the packet label or estimated portion" },
+                calories: { type: "NUMBER", description: "Calories in kcal for 1 serving" },
+                protein: { type: "NUMBER", description: "Protein in grams for 1 serving" },
+                carbs: { type: "NUMBER", description: "Carbohydrates in grams for 1 serving" },
+                fat: { type: "NUMBER", description: "Total fat in grams for 1 serving" },
+                notes: { type: "STRING", description: "Brief note on label clarity or portion estimation" }
+              },
+              required: ["detectedType", "foodName", "servingDescription", "calories", "protein", "carbs", "fat", "notes"]
+            }
+          }
+        };
+
+        const response = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error('Empty response');
+
+        const parsed = JSON.parse(rawText);
+        activePhotoAnalysis = {
+          detectedType: parsed.detectedType || 'Meal Photo',
+          foodName: parsed.foodName || 'Scanned Meal',
+          servingDescription: parsed.servingDescription || '1 serving',
+          calories: Math.max(0, Number(parsed.calories) || 0),
+          protein: Math.max(0, Number(parsed.protein) || 0),
+          carbs: Math.max(0, Number(parsed.carbs) || 0),
+          fat: Math.max(0, Number(parsed.fat) || 0),
+          notes: parsed.notes || ''
+        };
+
+        document.getElementById('servingMultiplierInput').value = '1';
+        document.getElementById('detectedFoodTitle').textContent = activePhotoAnalysis.foodName;
+        document.getElementById('detectedServingSub').textContent = `Base Serving: ${activePhotoAnalysis.servingDescription}`;
+        document.getElementById('detectedTypeBadge').textContent = activePhotoAnalysis.detectedType;
+        document.getElementById('detectedNotesText').textContent = activePhotoAnalysis.notes;
+
+        renderScaledAnalysis();
+        statusEl.style.display = 'none';
+        resultBox.style.display = 'block';
+      } catch (err) {
+        statusEl.style.display = 'block';
+        statusEl.textContent = 'Automatic photo scan is unavailable right now (offline or external host without API key). Select Save Photo Only to keep the image attached while you read the label and enter values manually.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Analyze Photo and Label';
+      }
+    }
+
+    function setServingMultiplier(val) {
+      const input = document.getElementById('servingMultiplierInput');
+      if (input) {
+        input.value = String(val);
+        renderScaledAnalysis();
+      }
+    }
+
+    function getScaledPhotoValues() {
+      if (!activePhotoAnalysis) return null;
+      const multRaw = parseFloat(document.getElementById('servingMultiplierInput')?.value);
+      const mult = Number.isFinite(multRaw) && multRaw > 0 ? multRaw : 1;
+      return {
+        mult,
+        calories: Math.round(activePhotoAnalysis.calories * mult),
+        protein: Math.round(activePhotoAnalysis.protein * mult * 10) / 10,
+        carbs: Math.round(activePhotoAnalysis.carbs * mult * 10) / 10,
+        fat: Math.round(activePhotoAnalysis.fat * mult * 10) / 10
+      };
+    }
+
+    function renderScaledAnalysis() {
+      const scaled = getScaledPhotoValues();
+      const grid = document.getElementById('scaledMacrosGrid');
+      if (!scaled || !grid) return;
+
+      grid.innerHTML = `
+        <div class="photo-macro-pill">
+          <span>Calories</span>
+          <strong>${scaled.calories}</strong>
+        </div>
+        <div class="photo-macro-pill">
+          <span>Protein</span>
+          <strong style="color:var(--accent-text);">${scaled.protein}g</strong>
+        </div>
+        <div class="photo-macro-pill">
+          <span>Carbs</span>
+          <strong>${scaled.carbs}g</strong>
+        </div>
+        <div class="photo-macro-pill">
+          <span>Fat</span>
+          <strong>${scaled.fat}g</strong>
+        </div>
+      `;
+    }
+
+    function applyAnalyzedPhotoToRow() {
+      if (!activePhotoMealId || !activePhotoAnalysis) return;
+      const scaled = getScaledPhotoValues();
+      if (!scaled) return;
+
+      const day = getDayData();
+      const meal = day.meals.find((m) => m.id === activePhotoMealId);
+      if (!meal) return;
+
+      const multSuffix = scaled.mult !== 1 ? ` (${scaled.mult}x ${activePhotoAnalysis.servingDescription})` : ` (${activePhotoAnalysis.servingDescription})`;
+      meal.food = `${activePhotoAnalysis.foodName}${multSuffix}`;
+      meal.calories = scaled.calories;
+      meal.protein = scaled.protein;
+      meal.carbs = scaled.carbs;
+      meal.fat = scaled.fat;
+      meal.photo = activePhotoDataUrl;
+
+      saveHistory();
+      renderMeals();
+      closeModal('photoModal');
+      showToast(`Applied ${meal.calories} Calories and ${meal.protein}g Protein`);
+    }
+
+    // =========================================================================
+    // 9. BOOTSTRAP
     // =========================================================================
     initTheme();
     syncDateControls();
